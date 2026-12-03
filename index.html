@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hokkaido · 6–13 Feb 2027</title>
-  <meta name="description" content="Philip Cheung &amp; Chan Hiu Kwan — Hokkaido itinerary, February 2027" />
+  <meta name="description" content="Hokkaido itinerary, February 2027" />
   <style>
     :root {
       --bg: #0b1220;
@@ -63,6 +63,37 @@
       letter-spacing: -0.02em;
     }
     .subtitle { color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .hero-top .eyebrow { margin-bottom: 0; }
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .lang-switch a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-switch a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .lang-switch a[aria-current="page"] {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
     .meta {
       display: flex;
       flex-wrap: wrap;
@@ -205,9 +236,15 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="eyebrow">Hokkaido · Winter 2027</div>
+      <div class="hero-top">
+        <div class="eyebrow">Hokkaido · Winter 2027</div>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="index.html" aria-current="page">EN</a>
+          <a href="zh.html" lang="zh-HK">中文</a>
+        </nav>
+      </div>
       <h1>Hokkaido trip</h1>
-      <p class="subtitle">Philip Cheung &amp; Chan Hiu Kwan · 6–13 February 2027</p>
+      <p class="subtitle">6–13 February 2027</p>
       <div class="meta">
         <span><strong>Route</strong> HKG → Tokyo → Chitose → Abashiri → Otaru → Toya → Shikotsu → Sapporo → HKG</span>
         <span><strong>As of</strong> 3 Dec 2026, Hong Kong time</span>
@@ -262,7 +299,7 @@
           <tbody>
             <tr>
               <td>Sat 6 Feb morning</td>
-              <td><a href="https://tabelog.com/hokkaido/A0107/A010701/1034338/" rel="noopener" target="_blank">えびそば一幻 新千歲空港店</a></td>
+              <td><a href="https://tabelog.com/hokkaido/A0107/A010701/1034338/" rel="noopener" target="_blank">えびそば一幻 新千歳空港店</a></td>
               <td><span class="pill planned">Planned walk-in</span></td>
               <td class="score">3.59</td>
               <td>Reservations not accepted</td>
@@ -376,7 +413,7 @@
         <ul class="tight">
           <li><strong>NH814</strong> HKG → HND Business, 00:15 HKT – 05:00 JST</li>
           <li><strong>NH987</strong> HND → CTS Economy (ANA Wings), 06:30–08:00 JST. ANA → JAL is not through-check</li>
-          <li>Planned walk-in lunch: <strong>えびそば一幻 新千歲空港店</strong> (Tabelog 3.59; reservations not accepted)</li>
+          <li>Planned walk-in lunch: <strong>えびそば一幻 新千歳空港店</strong> (Tabelog 3.59; reservations not accepted)</li>
           <li><strong>JAL2715</strong> CTS → MMB, 12:45–13:30 JST</li>
           <li><strong>Nippon Rent-A-Car</strong> Memanbetsu pickup 14:00, return Sun 16:00</li>
           <li>Abashiri Prison Museum in the afternoon, then check in at <strong>Dormy Inn Abashiri</strong></li>

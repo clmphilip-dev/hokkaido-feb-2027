@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>北海道行程 · 2027年2月6日至13日</title>
+  <meta name="description" content="北海道行程，2027年2月" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121a2b;
+      --surface-2: #182235;
+      --border: #243049;
+      --text: #e8eef8;
+      --muted: #9aabbf;
+      --accent: #6ec6ff;
+      --accent-soft: rgba(110, 198, 255, 0.12);
+      --warn: #ffc857;
+      --ok: #7ddea0;
+      --info: #6ec6ff;
+      --radius: 14px;
+      --max: 820px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1a2a44 0%, transparent 55%),
+                  radial-gradient(900px 500px at 100% 0%, #13283f 0%, transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.25rem 1.1rem 3rem;
+    }
+    header.hero {
+      padding: 1.75rem 0 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      margin: 0 0 0.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle { color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .hero-top .eyebrow { margin-bottom: 0; }
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .lang-switch a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-switch a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .lang-switch a[aria-current="page"] {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .meta strong { color: var(--text); font-weight: 600; }
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 0;
+    }
+    nav.toc a {
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
+    section { margin: 2rem 0; }
+    h2 {
+      font-size: 1.2rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .card.day { background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%); }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .day-head .date {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+    .pill.open { background: rgba(255, 200, 87, 0.15); color: var(--warn); }
+    .pill.booked { background: rgba(125, 222, 160, 0.15); color: var(--ok); }
+    .pill.planned { background: rgba(110, 198, 255, 0.15); color: var(--info); }
+    .pill.rec { background: rgba(154, 171, 191, 0.15); color: var(--muted); }
+    ul.tight {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+    ul.tight li { margin: 0.25rem 0; }
+    ul.tight li::marker { color: var(--accent); }
+    .grid { display: grid; gap: 0.75rem; }
+    @media (min-width: 640px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    .muted { color: var(--muted); }
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+    .watch-list li { margin-bottom: 0.55rem; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .overview-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+    }
+    .stat .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .value { font-size: 1rem; font-weight: 600; margin-top: 0.15rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.restos, table.flights {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.restos th, table.restos td,
+    table.flights th, table.flights td {
+      text-align: left;
+      padding: 0.55rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.restos th, table.flights th {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    table.restos td.score, table.flights td.time { white-space: nowrap; }
+    caption.table-note {
+      caption-side: bottom;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="eyebrow">北海道 · 2027年冬天</div>
+        <nav class="lang-switch" aria-label="語言">
+          <a href="index.html" lang="en">EN</a>
+          <a href="zh.html" aria-current="page">中文</a>
+        </nav>
+      </div>
+      <h1>北海道行程</h1>
+      <p class="subtitle">2027年2月6日至13日</p>
+      <div class="meta">
+        <span><strong>路線</strong> HKG → 東京 → 新千歲 → 網走 → 小樽 → 洞爺 → 支笏湖 → 札幌 → HKG</span>
+        <span><strong>資料截至</strong> 2026年12月3日，香港時間</span>
+      </div>
+      <nav class="toc" aria-label="章節">
+        <a href="#overview">概覽</a>
+        <a href="#restaurants">餐飲</a>
+        <a href="#days">逐日行程</a>
+        <a href="#booked">航班、住宿及租車</a>
+        <a href="#open">仍未確認</a>
+        <a href="#events">節慶及連結</a>
+      </nav>
+    </header>
+
+    <section id="overview">
+      <h2>概覽</h2>
+      <div class="overview-stats">
+        <div class="stat">
+          <div class="label">旅客</div>
+          <div class="value">兩位成人</div>
+        </div>
+        <div class="stat">
+          <div class="label">行程</div>
+          <div class="value">2月6–12日，13日抵港</div>
+        </div>
+        <div class="stat">
+          <div class="label">路線</div>
+          <div class="value">網走 → 小樽 → 洞爺 → 支笏湖 → 札幌</div>
+        </div>
+        <div class="stat">
+          <div class="label">已確認餐膳</div>
+          <div class="value">喜八 · 政寿司 · 和喜智 · 青翠</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:1rem">分享用行程 — 已省略預訂編號、管理連結及電話。時間除航班另註香港時間（HKT，GMT+8）外，均為日本時間（JST，GMT+9）。</p>
+    </section>
+
+    <section id="restaurants">
+      <h2>餐飲</h2>
+      <p class="note" style="margin:0 0 0.75rem">Tabelog 分數截至 2026年12月3日，香港時間。2月7日（日）沒有餐廳預訂，當晚只有 Granbell 天台酒吧座位。</p>
+      <div class="card table-wrap">
+        <table class="restos">
+          <thead>
+            <tr>
+              <th>日期／餐次</th>
+              <th>餐廳</th>
+              <th>狀態</th>
+              <th>Tabelog</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2月6日（六）上午</td>
+              <td><a href="https://tabelog.com/hokkaido/A0107/A010701/1034338/" rel="noopener" target="_blank">えびそば一幻 新千歳空港店</a></td>
+              <td><span class="pill planned">計劃中（即場）</span></td>
+              <td class="score">3.59</td>
+              <td>即場排隊，不接受預約</td>
+            </tr>
+            <tr>
+              <td>2月6日（六）19:00</td>
+              <td><a href="https://tabelog.com/hokkaido/A0110/A011001/1006311/" rel="noopener" target="_blank">酒菜亭 喜八</a></td>
+              <td><span class="pill booked">已確認</span></td>
+              <td class="score">3.56</td>
+              <td>晚餐</td>
+            </tr>
+            <tr>
+              <td>2月7日（日）21:00</td>
+              <td>Granbell 天台酒吧</td>
+              <td><span class="pill booked">已確認</span></td>
+              <td class="score">—</td>
+              <td>已確認座位，室內。不是餐廳，無獨立 Tabelog 分數</td>
+            </tr>
+            <tr>
+              <td>2月8日（一）11:30</td>
+              <td><a href="https://tabelog.com/hokkaido/A0106/A010601/1000209/" rel="noopener" target="_blank">おたる政寿司 本店</a></td>
+              <td><span class="pill booked">已確認</span></td>
+              <td class="score">3.59</td>
+              <td>櫃枱午餐。官方套餐『三代目プレミアムコース』每人連稅 ¥19,800（兩位合共 ¥39,600），通常店內支付。地址：北海道小樽市花園1-1-1。官方網站：<a href="https://masazushi.co.jp/shop-honten/" rel="noopener" target="_blank">masazushi.co.jp</a></td>
+            </tr>
+            <tr>
+              <td>2月8日（一）19:00</td>
+              <td>乃の風茶寮</td>
+              <td><span class="pill booked">已確認</span></td>
+              <td class="score">—</td>
+              <td>酒店已含和食會席，無獨立餐廳 Tabelog 分數</td>
+            </tr>
+            <tr>
+              <td>2月9日（二）19:30</td>
+              <td>鐵板燒「青翠」（碧の座）</td>
+              <td><span class="pill booked">已確認</span></td>
+              <td class="score">—</td>
+              <td>酒店已確認（2026年12月3日由會席改為鐵板燒）。無食物敏感紀錄。酒店會盡量安排靠窗，但不能保證。無獨立餐廳 Tabelog 分數</td>
+            </tr>
+            <tr>
+              <td>2月10日（三）午餐</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010102/1000316/" rel="noopener" target="_blank">味の三平</a></td>
+              <td><span class="pill planned">計劃中（即場）</span></td>
+              <td class="score">3.63</td>
+              <td>不接受預約。放好行李後、15:00 前到達</td>
+            </tr>
+            <tr>
+              <td>2月10日（三）20:30</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010105/1000645/" rel="noopener" target="_blank">鮨菜 和喜智</a></td>
+              <td><span class="pill booked">已確認</span></td>
+              <td class="score">4.21</td>
+              <td>おまかせ晚餐，官方每人連稅及服務費 ¥36,000，約 2 小時。由 2月11日 18:00 改期至此。地址：北海道札幌市中央区南二条西25-1-22。官方網站：<a href="https://sushisai-wakichi.com/" rel="noopener" target="_blank">sushisai-wakichi.com</a></td>
+            </tr>
+            <tr>
+              <td>待選</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010105/1073214/" rel="noopener" target="_blank">すし 宮川</a></td>
+              <td><span class="pill open">待確認（未預訂）</span></td>
+              <td class="score">4.49</td>
+              <td>TABLEALL 已同意把申請日期改為 2027年2月10日，但尚未確認成訂。官方日曆將 2月11日及12日列為臨時休業</td>
+            </tr>
+            <tr>
+              <td>2月11日（四）午餐</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010202/1000158/" rel="noopener" target="_blank">サッポロビール園 ガーデングリル</a></td>
+              <td><span class="pill rec">建議（未預訂）</span></td>
+              <td class="score">3.49</td>
+              <td>可訂 12:45 或 13:15</td>
+            </tr>
+            <tr>
+              <td>2月11日（四）午餐備選</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010102/1024196/" rel="noopener" target="_blank">麺のひな詩</a></td>
+              <td><span class="pill rec">建議（未預訂）</span></td>
+              <td class="score">3.44</td>
+              <td>即場排隊</td>
+            </tr>
+            <tr>
+              <td>2月11日（四）19:30</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010101/1000299/" rel="noopener" target="_blank">札幌 かに本家 札幌駅前本店</a></td>
+              <td><span class="pill open">擬訂（尚未申請）</span></td>
+              <td class="score">3.50</td>
+              <td>尚未提出申請，亦未確認</td>
+            </tr>
+            <tr>
+              <td>2月12日（五）午餐</td>
+              <td><a href="https://tabelog.com/hokkaido/A0107/A010703/1052416/" rel="noopener" target="_blank">Rojiura Curry SAMURAI. 北広島店</a></td>
+              <td><span class="pill rec">建議（未預訂）</span></td>
+              <td class="score">3.15</td>
+              <td>北廣島三井 outlet 內建議即場午餐，尚未預訂</td>
+            </tr>
+            <tr>
+              <td>2月12日（五）午餐備選</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010101/1001190/" rel="noopener" target="_blank">ラーメン札幌一粒庵</a></td>
+              <td><span class="pill rec">建議（未預訂）</span></td>
+              <td class="score">3.60</td>
+              <td>酒店附近備選。不要假定 2月11日營業（Tabelog 列火・祝日為休息）</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">現行程不以伊勢鮨或宝すし為安排。</p>
+      </div>
+    </section>
+
+    <section id="days">
+      <h2>逐日行程</h2>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月6日（六）· 香港 → 網走</span>
+          <span class="pill booked">航班已訂</span>
+          <span class="pill booked">喜八已確認</span>
+        </div>
+        <ul class="tight">
+          <li><strong>NH814</strong> HKG → HND 商務艙，00:15 HKT – 05:00 JST</li>
+          <li><strong>NH987</strong> HND → CTS 經濟艙（ANA Wings），06:30–08:00 JST。ANA 轉 JAL 不可通關過票</li>
+          <li>計劃即場午餐：<strong>えびそば一幻 新千歳空港店</strong>（Tabelog 3.59；不接受預約）</li>
+          <li><strong>JAL2715</strong> CTS → MMB，12:45–13:30 JST</li>
+          <li><strong>Nippon Rent-A-Car</strong> 女滿別取車 14:00，翌日 16:00 還車</li>
+          <li>下午先去網走監獄博物館，再入住 <strong>Dormy Inn Abashiri</strong></li>
+          <li>晚餐 <strong>酒菜亭 喜八</strong> 19:00 — 已確認（Tabelog 3.56）</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月7日（日）· 破冰船前往小樽</span>
+          <span class="pill booked">破冰船 12:30 已確認</span>
+          <span class="pill open">09:30 候補</span>
+        </div>
+        <ul class="tight">
+          <li><strong>おーろら破冰船</strong> 12:30 沖合航路已確認（兩位）。開航前 30 分鐘辦理，約 13:30 結束</li>
+          <li>09:30 較早班次仍只屬候補，尚待官方回覆 — 不要當作已確認</li>
+          <li>若 12:30 如期開出：16:00 於女滿別還車，乘 <strong>JAL2718</strong> MMB → CTS 18:05–18:55 JST，19:30 於新千歲取車</li>
+          <li>Nippon 官方接駁車於櫃檯辦妥後約 10–15 分鐘。新千歲至小樽官方平常車程約 75 分鐘／88 公里；冬季離開機場後宜預留 1.5–2 小時</li>
+          <li>約 21:00–21:45 JST 抵達 <strong>Granbell Hotel Otaru</strong>，落雪或會更遲。星期一 11:00 退房</li>
+          <li>Granbell 天台酒吧 21:00 — 已確認座位，室內。當日無餐廳預訂</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月8日（一）· 小樽前往洞爺</span>
+          <span class="pill booked">政寿司已確認</span>
+        </div>
+        <ul class="tight">
+          <li>09:00–11:00 運河及堺町拍照；Granbell 11:00 退房</li>
+          <li>午餐 <strong>おたる政寿司 本店</strong> 11:30 — 已確認櫃枱午餐，『三代目プレミアムコース』（Tabelog 3.59）</li>
+          <li>約 13:00–13:30 離開小樽，約 16:00–17:00 抵達洞爺湖</li>
+          <li>住宿：<strong>Lake View Toya Nonokaze</strong> — Club Premium Spa Suite</li>
+          <li>已含晚餐 <strong>乃の風茶寮</strong> 19:00</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月9日（二）· 支笏湖</span>
+          <span class="pill booked">青翠已確認</span>
+        </div>
+        <ul class="tight">
+          <li>前往支笏湖；住宿：<strong>しこつ湖 鶴雅別荘 碧の座</strong> — Suite Sky Resort，星期三 11:00 退房</li>
+          <li>14:00 入住後前往千歲・支笏湖氷濤まつり；亮燈 16:30–20:00</li>
+          <li>晚餐 <strong>鐵板燒「青翠」</strong> 19:30 — 酒店已確認（2026年12月3日由會席改為鐵板燒）。酒店會盡量安排靠窗，但不能保證</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月10日（三）· 札幌</span>
+          <span class="pill booked">和喜智已確認</span>
+        </div>
+        <ul class="tight">
+          <li>碧の座 11:00 退房後直駛札幌（不去つどーむ）</li>
+          <li>住宿：<strong>JR Tower Hotel Nikko Sapporo</strong>（已決定保留）。15:00 入住；到達時先把行李放在車道。於 JR Tower East 泊車（每晚 ¥1,650，中午至中午，先到先得）</li>
+          <li>計劃即場午餐：放好行李後食 <strong>味の三平</strong>，15:00 前到達（Tabelog 3.63；不接受預約）</li>
+          <li>下午在大通參加札幌雪祭。雪祭日期包括 2月10–11日；10日在大通，不在つどーむ</li>
+          <li>晚餐 <strong>鮨菜 和喜智</strong> 20:30 — 已確認おまかせ，官方每人 ¥36,000（Tabelog 4.21）。由 2月11日 18:00 改期至此</li>
+          <li><strong>すし 宮川</strong> 仍是 TABLEALL 2月10日的申請，尚未確認成訂（Tabelog 4.49）</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月11日（四）· 札幌</span>
+          <span class="pill rec">建議午餐</span>
+          <span class="pill open">かに本家尚未申請</span>
+        </div>
+        <ul class="tight">
+          <li>是日為建國紀念日，亦是札幌雪祭最後一日。車子留在 Nikko</li>
+          <li>11:00 起札幌啤酒博物館。可選 11:30 日語導賞試飲團，約 55 分鐘 — 尚未預訂</li>
+          <li>建議午餐：<strong>サッポロビール園 ガーデングリル</strong>（可訂 12:45 或 13:15，Tabelog 3.49），或即場 <strong>麺のひな詩</strong>（Tabelog 3.44）— 兩者均未預訂</li>
+          <li>下午計劃：白い恋人公園 <strong>私の白い恋人お絵描きコース</strong> — 尚未預訂。2月場次於 2027年1月3日 10:00 JST 開售</li>
+          <li>擬訂晚餐：<strong>札幌 かに本家 札幌駅前本店</strong> 19:30 — 尚未提出申請，亦未確認（Tabelog 3.50）</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月12日（五）· Outlet 後離開</span>
+          <span class="pill booked">還車及航班</span>
+        </div>
+        <ul class="tight">
+          <li>Nikko 行政樓層 12:00 前退房，再前往 <strong>三井アウトレットパーク 札幌北広島</strong></li>
+          <li>建議午餐：商場內 <strong>Rojiura Curry SAMURAI. 北広島店</strong>（Tabelog 3.15），或離開前於酒店附近 <strong>ラーメン札幌一粒庵</strong>（Tabelog 3.60）— 兩者均未預訂</li>
+          <li>現行官方時間：商店 10:00–20:00，餐廳 11:00–21:00。截至 2026年12月2日，2027年時間尚未公布。冬季約 17:30 離開；不要留至 20:00</li>
+          <li>Nippon 19:00 還車。<strong>NH988</strong> CTS → HND 經濟艙，21:45–23:30 JST</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">2月13日（六）· 回程</span>
+          <span class="pill booked">航班已訂</span>
+        </div>
+        <ul class="tight">
+          <li><strong>NH813</strong> HND → HKG 商務艙，01:45 JST – 05:45 HKT</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="booked">
+      <h2>航班、住宿及租車</h2>
+      <div class="card table-wrap">
+        <h3>航班</h3>
+        <table class="flights">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>航班</th>
+              <th>航線</th>
+              <th>當地時間</th>
+              <th>艙等</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2月6日</td>
+              <td>NH814</td>
+              <td>HKG → HND</td>
+              <td class="time">00:15 HKT – 05:00 JST</td>
+              <td>商務艙</td>
+              <td><span class="pill booked">已預訂</span></td>
+            </tr>
+            <tr>
+              <td>2月6日</td>
+              <td>NH987</td>
+              <td>HND → CTS</td>
+              <td class="time">06:30–08:00 JST</td>
+              <td>經濟艙（ANA Wings）</td>
+              <td><span class="pill booked">已預訂</span></td>
+            </tr>
+            <tr>
+              <td>2月6日</td>
+              <td>JAL2715</td>
+              <td>CTS → MMB</td>
+              <td class="time">12:45–13:30 JST</td>
+              <td>—</td>
+              <td><span class="pill booked">已預訂</span></td>
+            </tr>
+            <tr>
+              <td>2月7日</td>
+              <td>JAL2718</td>
+              <td>MMB → CTS</td>
+              <td class="time">18:05–18:55 JST</td>
+              <td>—</td>
+              <td><span class="pill booked">已預訂</span></td>
+            </tr>
+            <tr>
+              <td>2月12日</td>
+              <td>NH988</td>
+              <td>CTS → HND</td>
+              <td class="time">21:45–23:30 JST</td>
+              <td>經濟艙</td>
+              <td><span class="pill booked">已預訂</span></td>
+            </tr>
+            <tr>
+              <td>2月13日</td>
+              <td>NH813</td>
+              <td>HND → HKG</td>
+              <td class="time">01:45 JST – 05:45 HKT</td>
+              <td>商務艙</td>
+              <td><span class="pill booked">已預訂</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">HKT 為 GMT+8；JST 為 GMT+9。ANA 轉 JAL 不可通關過票。</p>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3>酒店</h3>
+          <ul class="tight">
+            <li>2月6日 — Dormy Inn Abashiri</li>
+            <li>2月7日 — Granbell Hotel Otaru（星期一 11:00 退房）</li>
+            <li>2月8日 — Lake View Toya Nonokaze（Club Premium Spa Suite；已含晚餐 19:00）</li>
+            <li>2月9日 — しこつ湖 鶴雅別荘 碧の座，Suite Sky Resort（星期三 11:00 退房）</li>
+            <li>2月10–12日 — JR Tower Hotel Nikko Sapporo（已決定保留）。15:00 入住；星期五行政樓層 12:00 前退房。於 JR Tower East 泊車，每晚 ¥1,650，中午至中午，先到先得</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>租車 — Nippon Rent-A-Car</h3>
+          <ul class="tight">
+            <li>2月6日（六）14:00 → 2月7日（日）16:00 — 女滿別取還車</li>
+            <li>2月7日（日）19:30 → 2月12日（五）19:00 — 新千歲取還車，已確認</li>
+          </ul>
+          <p class="note">官方接駁車於櫃檯辦妥後約 10–15 分鐘。新千歲至小樽官方平常車程約 75 分鐘／88 公里；冬季離開機場後宜預留 1.5–2 小時。現行程以已確認的 Nippon 為準，不要改訂 Toyota，亦不要取消 Nippon。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="open">
+      <h2>仍未確認</h2>
+      <div class="card">
+        <ul class="tight watch-list">
+          <li>
+            <span class="pill open">候補</span>
+            <strong> 破冰船 09:30</strong>　2月7日較早班次仍只屬候補，尚待官方回覆。現行程以已確認的 12:30 為準。
+          </li>
+          <li>
+            <span class="pill open">待確認</span>
+            <strong> すし 宮川</strong> — TABLEALL 已同意把申請日期改為 2027年2月10日，但尚未確認成訂。官方日曆將 2月11日及12日列為臨時休業。
+          </li>
+          <li>
+            <span class="pill open">擬訂</span>
+            <strong> 札幌 かに本家 札幌駅前本店</strong> — 擬訂 2月11日（四）19:30 晚餐；尚未提出申請，亦未確認。
+          </li>
+          <li>
+            <span class="pill rec">尚未預訂</span>
+            <strong> 私の白い恋人お絵描きコース</strong>　2月11日。2月場次於 2027年1月3日 10:00 JST 開售。
+          </li>
+          <li>
+            <span class="pill rec">尚未預訂</span>
+            <strong> 札幌啤酒博物館</strong>　可選 2月11日 11:30 日語導賞試飲團，約 55 分鐘。11:00 起自助參觀無需預約。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="events">
+      <h2>節慶及連結</h2>
+      <div class="card">
+        <h3>行程期間重疊的冬季節慶</h3>
+        <ul class="tight">
+          <li>網走流冰祭 — 2月6–7日</li>
+          <li>小樽雪あかりの路 — 2027年2月6–13日；2027年時間尚未公布</li>
+          <li>札幌雪祭 — 2月4–11日；10日在大通，不去つどーむ；11日為建國紀念日，亦是最後一日</li>
+          <li>千歲・支笏湖氷濤まつり — 1月30日–2月23日</li>
+          <li>おーろら破冰船季節 — 1月20日–3月31日</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>實用連結</h3>
+        <ul class="tight">
+          <li><a href="https://masazushi.co.jp/shop-honten/" rel="noopener" target="_blank">おたる政寿司 本店</a></li>
+          <li><a href="https://sushisai-wakichi.com/" rel="noopener" target="_blank">鮨菜 和喜智</a></li>
+          <li><a href="https://www.snowfes.com/" rel="noopener" target="_blank">札幌雪祭</a></li>
+          <li><a href="https://www.sapporobeer.jp/brewery/s_museum/kengaku/" rel="noopener" target="_blank">札幌啤酒博物館</a></li>
+          <li><a href="https://mitsui-shopping-park.com/mop/sapporo/" rel="noopener" target="_blank">三井アウトレットパーク 札幌北広島</a></li>
+          <li><a href="https://www.granbellhotel.jp/otaru/bar/" rel="noopener" target="_blank">Granbell Otaru 天台酒吧</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      北海道行程 · 2027年2月 · 資料截至 2026年12月3日，香港時間 · 已省略預訂編號
+    </footer>
+  </div>
+</body>
+</html>
