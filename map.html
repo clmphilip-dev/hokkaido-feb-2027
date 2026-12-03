@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAP CODEs and Google Maps QR · Hokkaido Feb 2027</title>
+  <meta name="description" content="Driving MAP CODEs and Google Maps QR codes for the February 2027 Hokkaido itinerary" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121a2b;
+      --surface-2: #182235;
+      --border: #243049;
+      --text: #e8eef8;
+      --muted: #9aabbf;
+      --accent: #6ec6ff;
+      --accent-soft: rgba(110, 198, 255, 0.12);
+      --warn: #ffc857;
+      --ok: #7ddea0;
+      --info: #6ec6ff;
+      --radius: 14px;
+      --max: 820px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Noto Sans TC", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1a2a44 0%, transparent 55%),
+                  radial-gradient(900px 500px at 100% 0%, #13283f 0%, transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.25rem 1.1rem 3rem;
+    }
+    header.hero {
+      padding: 1.75rem 0 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      margin: 0 0 0.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle { color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .hero-top .eyebrow { margin-bottom: 0; }
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .lang-switch a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-switch a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .lang-switch a[aria-current="page"] {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .meta strong { color: var(--text); font-weight: 600; }
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 0;
+    }
+    nav.toc a {
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
+    section { margin: 2rem 0; }
+    h2 {
+      font-size: 1.2rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .card.day { background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%); }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .day-head .date {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+    .pill.open { background: rgba(255, 200, 87, 0.15); color: var(--warn); }
+    .pill.booked { background: rgba(125, 222, 160, 0.15); color: var(--ok); }
+    .pill.planned { background: rgba(110, 198, 255, 0.15); color: var(--info); }
+    .pill.rec { background: rgba(154, 171, 191, 0.15); color: var(--muted); }
+    ul.tight {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+    ul.tight li { margin: 0.25rem 0; }
+    ul.tight li::marker { color: var(--accent); }
+    .grid { display: grid; gap: 0.75rem; }
+    @media (min-width: 640px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    .muted { color: var(--muted); }
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+    .watch-list li { margin-bottom: 0.55rem; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .overview-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+    }
+    .stat .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .value { font-size: 1rem; font-weight: 600; margin-top: 0.15rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.restos, table.flights {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.restos th, table.restos td,
+    table.flights th, table.flights td {
+      text-align: left;
+      padding: 0.55rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.restos th, table.flights th {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    table.restos td.score, table.flights td.time { white-space: nowrap; }
+    caption.table-note {
+      caption-side: bottom;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 0.65rem;
+    }
+  
+    .howto {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+    }
+    .howto strong { color: var(--text); }
+    nav.groups {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 0;
+      padding: 0.65rem 0 0.75rem;
+      background: linear-gradient(180deg, var(--bg) 70%, transparent);
+    }
+    nav.groups a {
+      font-size: 0.82rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav.groups a:hover { border-color: var(--accent); color: var(--accent); }
+    .place {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      gap: 1rem;
+      align-items: start;
+    }
+    .place h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .place .also { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.45rem; }
+    .place .point { margin: 0.2rem 0 0.55rem; }
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.7rem;
+      margin: 0.35rem 0;
+    }
+    .mapcode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+    .mapcode.none { color: var(--warn); font-size: 1rem; font-weight: 600; letter-spacing: 0; font-family: inherit; }
+    .copy-btn {
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .source, .addr, .note, .star-note { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0; }
+    .addr { color: var(--text); }
+    .place-qr {
+      background: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      width: 200px;
+    }
+    .place-qr img {
+      width: 176px;
+      height: 176px;
+      display: block;
+    }
+    .qr-cap { color: #334; font-size: 0.75rem; text-align: center; margin: 0.35rem 0 0; }
+    .maps-link { display: inline-block; margin-top: 0.45rem; }
+    @media (max-width: 639px) {
+      .place { grid-template-columns: 1fr; }
+      .place-qr { width: 220px; }
+      .place-qr img { width: 196px; height: 196px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="eyebrow">Hokkaido · Winter 2027</div>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="map.html" aria-current="page" lang="en">EN</a>
+          <a href="map-zh.html" lang="zh-HK">中文</a>
+        </nav>
+      </div>
+      <h1>MAP CODEs and QR codes</h1>
+      <p class="subtitle">For the car navi and your phone · 6–13 February 2027</p>
+      <div class="meta">
+        <span><a href="index.html">Itinerary</a></span>
+        <span>MAP CODEs as of 2 Dec 2026, Hong Kong time. Dates follow the 3 Dec 2026 itinerary.</span>
+      </div>
+      <div class="howto"><strong>How to use</strong> — Enter the MAP CODE in the Japanese car navi. If the code has a *, enter the star and the numbers after it too. If the navi does not accept the star, enter the left-hand numbers only. Scan the QR code with your phone to open Google Maps for that place. Official venue codes are labelled as official; other codes are from Mapion or MapFan. Where there is no verified MAP CODE, use the address and the QR only.</div>
+      <nav class="groups" aria-label="Areas">
+        <a href="#air-cts">New Chitose</a>
+        <a href="#air-mmb">Memanbetsu</a>
+        <a href="#abashiri">Abashiri</a>
+        <a href="#otaru-toya">Otaru · Toya</a>
+        <a href="#shikotsu">Shikotsu</a>
+        <a href="#sapporo">Sapporo</a>
+        <a href="#kitahiroshima">Kitahiroshima</a>
+      </nav>
+    </header>
+
+    <section id="air-cts">
+      <h2>New Chitose Airport (morning 6 Feb; car pickup evening 7 Feb; return 12 Feb)</h2>
+
+      <article class="card" id="cts-airport">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>New Chitose Airport (CTS)</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">新千歳空港（CTS）</p>
+            <p class="point">Official airport location (terminal area)</p>
+            <div class="code-row"><span class="mapcode" data-code="113 742 185*47">113 742 185*47</span><button type="button" class="copy-btn" data-copy="113 742 185*47">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 113 742 185 only.</p>
+            <p class="addr">北海道千歳市美々987-22</p>
+            <p class="note">The official location is 美々987-22. The MAP CODE is from the Mapion airport entry, not published by the airport itself.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%8C%97%E6%B5%B7%E9%81%93%E5%8D%83%E6%AD%B3%E5%B8%82%E7%BE%8E%E3%80%85987-22" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.hokkaido-airports.com/ja/new-chitose/business/airport/about/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/cts-airport.png" width="176" height="176" alt="Google Maps QR: New Chitose Airport (CTS)" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="cts-dom-arr">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>New Chitose Airport, domestic arrivals</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">新千歳空港 国内線到着口</p>
+            <p class="point">Domestic terminal 1F arrivals (the Nippon Rent-A-Car counter is near exit 3)</p>
+            <div class="code-row"><span class="mapcode" data-code="113 741 230*83">113 741 230*83</span><button type="button" class="copy-btn" data-copy="113 741 230*83">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 113 741 230 only.</p>
+            <p class="addr">北海道千歳市美々　新千歳空港国内線ターミナルビル1F到着口</p>
+            <p class="note">After check-in at this counter, a shuttle goes to the office, about 10–15 minutes each way. You cannot pick up or return the car inside the terminal. This MAP CODE is for the arrivals door, not the office.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E5%88%B0%E7%9D%80%E5%8F%A3" rel="noopener" target="_blank">Open in Google Maps</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/cts-dom-arr.png" width="176" height="176" alt="Google Maps QR: New Chitose Airport, domestic arrivals" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="cts-nippon">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Nippon Rent-A-Car, New Chitose office</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">ニッポンレンタカー 新千歳空港営業所</p>
+            <p class="point">Pickup / return yard (shuttle after counter check-in)</p>
+            <div class="code-row"><span class="mapcode" data-code="113 774 638">113 774 638</span><button type="button" class="copy-btn" data-copy="113 774 638">Copy</button></div>
+            <p class="source">Source: official</p>
+            
+            <p class="addr">〒066-0012 北海道千歳市美々758-136</p>
+            <p class="note">The official instruction is to set this MAP CODE for the office when returning the car. Winter hours 2 Jan–31 Mar 2027: 07:00–21:00.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%8C%97%E6%B5%B7%E9%81%93%E5%8D%83%E6%AD%B3%E5%B8%82%E7%BE%8E%E3%80%85758-136" rel="noopener" target="_blank">Open in Google Maps</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/cts-nippon.png" width="176" height="176" alt="Google Maps QR: Nippon Rent-A-Car, New Chitose office" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="ippan-cts">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>えびそば一幻 新千歳空港店</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">えびそば 一幻 新千歳空港店</p>
+            <p class="point">Planned walk-in on the morning of 6 Feb (reservations not accepted)</p>
+            <div class="code-row"><span class="mapcode" data-code="113 742 183*66">113 742 183*66</span><button type="button" class="copy-btn" data-copy="113 742 183*66">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 113 742 183 only.</p>
+            <p class="addr">北海道千歳市美々　新千歳空港国内線ターミナルビル3F</p>
+            <p class="note">Planned walk-in; reservations not accepted.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%88%E3%81%B3%E3%81%9D%E3%81%B0%E4%B8%80%E5%B9%BB%20%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%E5%BA%97%20%E5%9B%BD%E5%86%85%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E3%83%93%E3%83%AB3F" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.ebisoba.com/ig2650/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/ippan-cts.png" width="176" height="176" alt="Google Maps QR: えびそば一幻 新千歳空港店" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="air-mmb">
+      <h2>Memanbetsu Airport (pickup 6 Feb; return 16:00 on 7 Feb)</h2>
+
+      <article class="card" id="mmb-airport">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Memanbetsu Airport (MMB)</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">女満別空港（MMB）</p>
+            <p class="point">Airport location</p>
+            <div class="code-row"><span class="mapcode" data-code="305 154 439*30">305 154 439*30</span><button type="button" class="copy-btn" data-copy="305 154 439*30">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 305 154 439 only.</p>
+            <p class="addr">北海道網走郡大空町女満別中央201番地3</p>
+            <p class="note">The MAP CODE is from the Mapion airport entry.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A5%B3%E6%BA%80%E5%88%A5%E7%A9%BA%E6%B8%AF%20%E5%8C%97%E6%B5%B7%E9%81%93%E7%B6%B2%E8%B5%B0%E9%83%A1%E5%A4%A7%E7%A9%BA%E7%94%BA%E5%A5%B3%E6%BA%80%E5%88%A5%E4%B8%AD%E5%A4%AE201%E7%95%AA%E5%9C%B03" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.hokkaido-airports.com/ja/memanbetsu/upload/docs/RJCM_regulations.pdf" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/mmb-airport.png" width="176" height="176" alt="Google Maps QR: Memanbetsu Airport (MMB)" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="mmb-arr">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Memanbetsu Airport, arrivals</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">女満別空港ターミナル到着口</p>
+            <p class="point">Terminal arrivals</p>
+            <div class="code-row"><span class="mapcode" data-code="305 154 582*68">305 154 582*68</span><button type="button" class="copy-btn" data-copy="305 154 582*68">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 305 154 582 only.</p>
+            <p class="addr">北海道網走郡大空町女満別中央201番地3　ターミナル到着口</p>
+            <p class="note">The MAP CODE is for the arrivals door.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A5%B3%E6%BA%80%E5%88%A5%E7%A9%BA%E6%B8%AF%20%E5%88%B0%E7%9D%80%E5%8F%A3" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://store.nipponrentacar.co.jp/b/nrs/info/810229/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/mmb-arr.png" width="176" height="176" alt="Google Maps QR: Memanbetsu Airport, arrivals" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="mmb-nippon">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Nippon Rent-A-Car, Memanbetsu</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">ニッポンレンタカー 女満別空港前営業所</p>
+            <p class="point">Pickup 14:00 on 6 Feb; return 16:00 on 7 Feb</p>
+            <div class="code-row"><span class="mapcode" data-code="305 184 014">305 184 014</span><button type="button" class="copy-btn" data-copy="305 184 014">Copy</button></div>
+            <p class="source">Source: official</p>
+            
+            <p class="addr">〒099-2371 北海道網走郡大空町女満別中央260番10号</p>
+            <p class="note">Official Nippon MAP CODE for this office.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E5%A5%B3%E6%BA%80%E5%88%A5%E7%A9%BA%E6%B8%AF%E5%89%8D%20%E5%8C%97%E6%B5%B7%E9%81%93%E7%B6%B2%E8%B5%B0%E9%83%A1%E5%A4%A7%E7%A9%BA%E7%94%BA%E5%A5%B3%E6%BA%80%E5%88%A5%E4%B8%AD%E5%A4%AE260%E7%95%AA10%E5%8F%B7" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://store.nipponrentacar.co.jp/b/nrs/info/810229/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/mmb-nippon.png" width="176" height="176" alt="Google Maps QR: Nippon Rent-A-Car, Memanbetsu" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="abashiri">
+      <h2>Abashiri (6–7 Feb)</h2>
+
+      <article class="card" id="dormy">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Dormy Inn Abashiri</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">天然温泉 天都の湯 ドーミーイン網走</p>
+            <p class="point">Stay on the night of 6 Feb</p>
+            <div class="code-row"><span class="mapcode" data-code="305 677 304*58">305 677 304*58</span><button type="button" class="copy-btn" data-copy="305 677 304*58">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 305 677 304 only.</p>
+            <p class="addr">〒093-0012 北海道網走市南二条西3丁目1番地の1</p>
+            <p class="note">The MAP CODE is from Mapion.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%BC%E3%83%9F%E3%83%BC%E3%82%A4%E3%83%B3%E7%B6%B2%E8%B5%B0%20%E5%8C%97%E6%B5%B7%E9%81%93%E7%B6%B2%E8%B5%B0%E5%B8%82%E5%8D%97%E4%BA%8C%E6%9D%A1%E8%A5%BF3%E4%B8%81%E7%9B%AE1%E7%95%AA%E5%9C%B0%E3%81%AE1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://dormy-hotels.com/dormyinn/hotels/abashiri/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/dormy.png" width="176" height="176" alt="Google Maps QR: Dormy Inn Abashiri" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="kihachi">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>酒菜亭 喜八</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            
+            <p class="point">Confirmed dinner, 6 Feb 19:00</p>
+            <div class="code-row"><span class="mapcode" data-code="305 677 127*20">305 677 127*20</span><button type="button" class="copy-btn" data-copy="305 677 127*20">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 305 677 127 only.</p>
+            <p class="addr">北海道網走市南4条西3丁目7-1</p>
+            <p class="note">The MAP CODE is from Mapion.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%85%92%E8%8F%9C%E4%BA%AD%20%E5%96%9C%E5%85%AB%20%E5%8C%97%E6%B5%B7%E9%81%93%E7%B6%B2%E8%B5%B0%E5%B8%82%E5%8D%974%E6%9D%A1%E8%A5%BF3%E4%B8%81%E7%9B%AE7-1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.theearth1990.co.jp/kihachi" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/kihachi.png" width="176" height="176" alt="Google Maps QR: 酒菜亭 喜八" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="ryuhyokan">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Okhotsk Drift Ice Museum</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">オホーツク流氷館</p>
+            <p class="point">Planned for the morning of 7 Feb</p>
+            <div class="code-row"><span class="mapcode" data-code="305 584 696*77">305 584 696*77</span><button type="button" class="copy-btn" data-copy="305 584 696*77">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 305 584 696 only.</p>
+            <p class="addr">〒093-0044 北海道網走市天都山244番地の3</p>
+            <p class="note">The MAP CODE is from Mapion (listed under the museum’s address).</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AA%E3%83%9B%E3%83%BC%E3%83%84%E3%82%AF%E6%B5%81%E6%B0%B7%E9%A4%A8%20%E5%8C%97%E6%B5%B7%E9%81%93%E7%B6%B2%E8%B5%B0%E5%B8%82%E5%A4%A9%E9%83%BD%E5%B1%B1244%E7%95%AA%E5%9C%B0%E3%81%AE3" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.ryuhyokan.com/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/ryuhyokan.png" width="176" height="176" alt="Google Maps QR: Okhotsk Drift Ice Museum" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="jinja">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Abashiri Jinja</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">網走神社</p>
+            <p class="point">Planned short stop on 7 Feb</p>
+            <div class="code-row"><span class="mapcode" data-code="305 647 537*23">305 647 537*23</span><button type="button" class="copy-btn" data-copy="305 647 537*23">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 305 647 537 only.</p>
+            <p class="addr">〒093-0041 北海道網走市桂町2丁目1番1号</p>
+            <p class="note">The MAP CODE is from Mapion.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B6%B2%E8%B5%B0%E7%A5%9E%E7%A4%BE%20%E5%8C%97%E6%B5%B7%E9%81%93%E7%B6%B2%E8%B5%B0%E5%B8%82%E6%A1%82%E7%94%BA2%E4%B8%81%E7%9B%AE1%E7%95%AA1%E5%8F%B7" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://hokkaidojinjacho.jp/%e7%b6%b2%e8%b5%b0%e7%a5%9e%e7%a4%be/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/jinja.png" width="176" height="176" alt="Google Maps QR: Abashiri Jinja" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="aurora">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Aurora icebreaker pier</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">流氷観光砕氷船おーろら 乗船場</p>
+            <p class="point">Confirmed 12:30 沖合航路 sailing on 7 Feb (2 passengers). Check-in 30 minutes before</p>
+            <div class="code-row"><span class="mapcode" data-code="305 678 280">305 678 280</span><button type="button" class="copy-btn" data-copy="305 678 280">Copy</button></div>
+            <p class="source">Source: official</p>
+            
+            <p class="addr">〒093-0003 北海道網走市南3条東4丁目5の1　道の駅「流氷街道網走」</p>
+            <p class="note">Official MAP CODE of 道の駅流氷街道網走, used for the Aurora pier.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%B5%81%E6%B0%B7%E8%A1%97%E9%81%93%E7%B6%B2%E8%B5%B0%20%E5%8C%97%E6%B5%B7%E9%81%93%E7%B6%B2%E8%B5%B0%E5%B8%82%E5%8D%973%E6%9D%A1%E6%9D%B14%E4%B8%81%E7%9B%AE5%E3%81%AE1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.ms-aurora.com/abashiri/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/aurora.png" width="176" height="176" alt="Google Maps QR: Aurora icebreaker pier" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="otaru-toya">
+      <h2>Otaru and Lake Toya (7–9 Feb)</h2>
+
+      <article class="card" id="granbell">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Granbell Hotel Otaru</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">小樽グランベルホテル</p>
+            <p class="point">Stay on the night of 7 Feb; checkout 11:00 Mon. Confirmed rooftop bar 21:00, indoor</p>
+            <div class="code-row"><span class="mapcode" data-code="493 690 326*58">493 690 326*58</span><button type="button" class="copy-btn" data-copy="493 690 326*58">Copy</button></div>
+            <p class="source">Source: official</p>
+            <p class="star-note">If the navi does not accept the star, enter 493 690 326 only.</p>
+            <p class="addr">〒047-0027 北海道小樽市堺町1-1</p>
+            <p class="note">Official hotel MAP CODE.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%99%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%20%E5%8C%97%E6%B5%B7%E9%81%93%E5%B0%8F%E6%A8%BD%E5%B8%82%E5%A0%BA%E7%94%BA1-1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.granbellhotel.jp/otaru/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/granbell.png" width="176" height="176" alt="Google Maps QR: Granbell Hotel Otaru" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="otaru-canal">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Otaru Canal / Sakaimachi</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">小樽運河／堺町通り</p>
+            <p class="point">Photos 09:00–11:00 on 8 Feb. Uses the official Granbell MAP CODE (the canal is in front of the hotel)</p>
+            <div class="code-row"><span class="mapcode" data-code="493 690 326*58">493 690 326*58</span><button type="button" class="copy-btn" data-copy="493 690 326*58">Copy</button></div>
+            <p class="source">Source: official</p>
+            <p class="star-note">If the navi does not accept the star, enter 493 690 326 only.</p>
+            <p class="addr">〒047-0027 北海道小樽市堺町1-1（運河・堺町通步行起點）</p>
+            <p class="note">Uses the official Granbell MAP CODE because the canal is in front of the hotel. Do not use shopping-street parking code 493 691 157 (seasonal, only until 30 Nov, not for February).</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%20%E5%A0%BA%E7%94%BA%20%E5%B0%8F%E6%A8%BD%E5%B8%82%E5%A0%BA%E7%94%BA1-1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.granbellhotel.jp/otaru/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/otaru-canal.png" width="176" height="176" alt="Google Maps QR: Otaru Canal / Sakaimachi" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="masazushi">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>おたる政寿司 本店</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            
+            <p class="point">Confirmed counter lunch, 8 Feb 11:30</p>
+            <div class="code-row"><span class="mapcode" data-code="493 690 013*72">493 690 013*72</span><button type="button" class="copy-btn" data-copy="493 690 013*72">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 493 690 013 only.</p>
+            <p class="addr">〒047-0024 北海道小樽市花園1丁目1番1号（寿司屋通り）</p>
+            <p class="note">The MAP CODE is from Mapion.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%82%8B%E6%94%BF%E5%AF%BF%E5%8F%B8%20%E6%9C%AC%E5%BA%97%20%E5%8C%97%E6%B5%B7%E9%81%93%E5%B0%8F%E6%A8%BD%E5%B8%82%E8%8A%B1%E5%9C%921%E4%B8%81%E7%9B%AE1%E7%95%AA1%E5%8F%B7" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://masazushi.co.jp/shop-honten/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/masazushi.png" width="176" height="176" alt="Google Maps QR: おたる政寿司 本店" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="nonokaze">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Lake View Toya Nonokaze</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">ザ レイクビュー TOYA 乃の風リゾート</p>
+            <p class="point">Stay 8–9 Feb; included dinner at 乃の風茶寮 19:00</p>
+            <div class="code-row"><span class="mapcode" data-code="321 519 540">321 519 540</span><button type="button" class="copy-btn" data-copy="321 519 540">Copy</button></div>
+            <p class="source">Source: official</p>
+            
+            <p class="addr">〒049-5721 北海道虻田郡洞爺湖町洞爺湖温泉29-1</p>
+            <p class="note">Official hotel MAP CODE.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B6%20%E3%83%AC%E3%82%A4%E3%82%AF%E3%83%93%E3%83%A5%E3%83%BC%20TOYA%20%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%99%BB%E7%94%B0%E9%83%A1%E6%B4%9E%E7%88%BA%E6%B9%96%E7%94%BA%E6%B4%9E%E7%88%BA%E6%B9%96%E6%B8%A9%E6%B3%8929-1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://nonokaze-resort.com/access" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/nonokaze.png" width="176" height="176" alt="Google Maps QR: Lake View Toya Nonokaze" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="shikotsu">
+      <h2>Lake Shikotsu (9–10 Feb)</h2>
+
+      <article class="card" id="aonoza">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>しこつ湖 鶴雅別荘 碧の座</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">しこつ湖鶴雅別荘 碧の座</p>
+            <p class="point">Stay 9–10 Feb; checkout 11:00 Wed. Teppanyaki「青翠」19:30 is hotel-confirmed</p>
+            <div class="code-row"><span class="mapcode" data-code="867 064 601*43">867 064 601*43</span><button type="button" class="copy-btn" data-copy="867 064 601*43">Copy</button></div>
+            <p class="source">Source: MapFan</p>
+            <p class="star-note">If the navi does not accept the star, enter 867 064 601 only.</p>
+            <p class="addr">〒066-0281 北海道千歳市支笏湖温泉</p>
+            <p class="note">The MAP CODE is from Mapion.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%97%E3%81%93%E3%81%A4%E6%B9%96%E9%B6%B4%E9%9B%85%E5%88%A5%E8%8D%98%20%E7%A2%A7%E3%81%AE%E5%BA%A7%20%E5%8C%97%E6%B5%B7%E9%81%93%E5%8D%83%E6%AD%B3%E5%B8%82%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.aonoza.com/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/aonoza.png" width="176" height="176" alt="Google Maps QR: しこつ湖 鶴雅別荘 碧の座" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="icefest">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Chitose–Lake Shikotsu Ice Festival</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">千歳・支笏湖氷濤まつり</p>
+            <p class="point">Visit after 14:00 check-in on 9 Feb; lights 16:30–20:00. Official parking: 400 spaces, free for private cars in winter</p>
+            <div class="code-row"><span class="mapcode none">No verified MAP CODE</span></div>
+            <p class="source">No verified MAP CODE — use the address and the Google Maps QR</p>
+            
+            <p class="addr">北海道千歳市支笏湖温泉（会場：支笏湖温泉）</p>
+            <p class="note">Official 2027 venue: 支笏湖温泉, 10:00–20:00, lights 16:30–20:00; weekday admission ¥1,000. Parking: 400 spaces, free in winter for private cars, buses charged separately, no reservation needed. The hotel is in the onsen area, so you can walk or make a short drive. There is no verified MAP CODE for the festival parking.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%20%E5%8C%97%E6%B5%B7%E9%81%93%E5%8D%83%E6%AD%B3%E5%B8%82%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.1000sai-chitose.or.jp/event/detail_1130.html" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/icefest.png" width="176" height="176" alt="Google Maps QR: Chitose–Lake Shikotsu Ice Festival" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="sapporo">
+      <h2>Sapporo (10–12 Feb)</h2>
+
+      <article class="card" id="nikko-drive">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>JR Tower Hotel Nikko Sapporo, driveway</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            <p class="also">JRタワーホテル日航札幌　正面玄関（車寄せ）</p>
+            <p class="point">Stay 10–12 Feb. Leave bags at the driveway on arrival; room check-in 15:00</p>
+            <div class="code-row"><span class="mapcode" data-code="9 522 832*57">9 522 832*57</span><button type="button" class="copy-btn" data-copy="9 522 832*57">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 522 832 only.</p>
+            <p class="addr">〒060-0005 北海道札幌市中央区北5条西2丁目5番地</p>
+            <p class="note">The MAP CODE is from Mapion, for the hotel’s front driveway.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=JR%E3%82%BF%E3%83%AF%E3%83%BC%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E8%88%AA%E6%9C%AD%E5%B9%8C%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%975%E6%9D%A1%E8%A5%BF2%E4%B8%81%E7%9B%AE5%E7%95%AA%E5%9C%B0" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.jrhotels.co.jp/tower/access/car.html" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/nikko-drive.png" width="176" height="176" alt="Google Maps QR: JR Tower Hotel Nikko Sapporo, driveway" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="jr-east-parking">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>JR Tower East parking</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">JRタワーイースト立体駐車場</p>
+            <p class="point">Parking 10–12 Feb (hotel official: ¥1,650 a night, noon to noon, first come first served)</p>
+            <div class="code-row"><span class="mapcode none">No verified MAP CODE</span></div>
+            <p class="source">No verified MAP CODE — use the address and the Google Maps QR</p>
+            
+            <p class="addr">〒060-0005 北海道札幌市中央区北5条西2丁目（JRタワー／ステラプレイス一側）</p>
+            <p class="note">There is no verified MAP CODE for this car park. In the navi you can first use the hotel code 9 522 832*57, then follow signs into the East car park. Leave bags at the driveway first; the entrance issues a parking ticket, paid at the front desk at checkout.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=JR%E3%82%BF%E3%83%AF%E3%83%BC%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E7%AB%8B%E4%BD%93%E9%A7%90%E8%BB%8A%E5%A0%B4%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%975%E6%9D%A1%E8%A5%BF2%E4%B8%81%E7%9B%AE" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.jrhotels.co.jp/tower/access/car.html" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/jr-east-parking.png" width="176" height="176" alt="Google Maps QR: JR Tower East parking" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="sanpei">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>味の三平</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            
+            <p class="point">Planned walk-in lunch on 10 Feb after bag drop (reservations not accepted; arrive before 15:00)</p>
+            <div class="code-row"><span class="mapcode" data-code="9 492 714*41">9 492 714*41</span><button type="button" class="copy-btn" data-copy="9 492 714*41">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 492 714 only.</p>
+            <p class="addr">〒060-0061 札幌市中央区南1条西3丁目2　大丸藤井セントラル4F</p>
+            <p class="note">This MAP CODE is for the building (大丸藤井セントラル), not a shop-specific code. The restaurant is on the 4th floor. No reservations.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%91%B3%E3%81%AE%E4%B8%89%E5%B9%B3%20%E5%A4%A7%E4%B8%B8%E8%97%A4%E4%BA%95%E3%82%BB%E3%83%B3%E3%83%88%E3%83%A9%E3%83%AB%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%971%E6%9D%A1%E8%A5%BF3%E4%B8%81%E7%9B%AE2" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.daimarufujii-central.com/tenant" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/sanpei.png" width="176" height="176" alt="Google Maps QR: 味の三平" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="odori">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Odori Park (Sapporo Snow Festival)</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">大通公園（さっぽろ雪まつり）</p>
+            <p class="point">A practical park pin (not a designated drop-off). Plan to park at JR Tower East and walk</p>
+            <div class="code-row"><span class="mapcode" data-code="9 492 753*27">9 492 753*27</span><button type="button" class="copy-btn" data-copy="9 492 753*27">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 492 753 only.</p>
+            <p class="addr">〒060-0042 北海道札幌市中央区大通西</p>
+            <p class="note">This code is a point inside the park, not an official drop-off. The Snow Festival stretches along Odori Park; park at the East car park.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E9%80%9A%E8%A5%BF" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.snowfes.com/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/odori.png" width="176" height="176" alt="Google Maps QR: Odori Park (Sapporo Snow Festival)" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="miyakawa">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>すし 宮川</h3>
+              <span class="pill open">Pending, not booked</span>
+            </div>
+            
+            <p class="point">Pending TABLEALL request for 10 Feb; not a confirmed booking. Official calendar marks 11 and 12 Feb 2027 as temporary closures</p>
+            <div class="code-row"><span class="mapcode none">No verified MAP CODE</span></div>
+            <p class="source">No verified MAP CODE — use the address and the Google Maps QR</p>
+            
+            <p class="addr">〒064-0824 札幌市中央区北4条西25丁目2-2　リヒトラーレ円山1F</p>
+            <p class="note">Official address and a Google Maps QR are provided, but there is no verified MAP CODE. This is not a confirmed booking. Recheck the official page before you go. The hotel notes there is no parking here; if you go on the 11th, leave the car at the hotel.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%97%20%E5%AE%AE%E5%B7%9D%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%974%E6%9D%A1%E8%A5%BF25%E4%B8%81%E7%9B%AE2-2%20%E3%83%AA%E3%83%92%E3%83%88%E3%83%A9%E3%83%BC%E3%83%AC%E5%86%86%E5%B1%B1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.sushi-miyakawa.com/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/miyakawa.png" width="176" height="176" alt="Google Maps QR: すし 宮川" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="kani">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>札幌 かに本家 札幌駅前本店</h3>
+              <span class="pill open">Intended, not requested</span>
+            </div>
+            <p class="also">札幌かに本家 札幌駅前本店</p>
+            <p class="point">Intended dinner Thu 11 Feb 19:30; not yet requested and not confirmed</p>
+            <div class="code-row"><span class="mapcode" data-code="9 522 532*17">9 522 532*17</span><button type="button" class="copy-btn" data-copy="9 522 532*17">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 522 532 only.</p>
+            <p class="addr">〒060-0003 札幌市中央区北三条西2丁目1-18</p>
+            <p class="note">The official shop list has only 札幌駅前本店 — this is the Sapporo Station branch in the itinerary. Mapion lists the address to 北３条西２丁目; the official address is more complete, to 1-18.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6%20%E6%9C%AD%E5%B9%8C%E9%A7%85%E5%89%8D%E6%9C%AC%E5%BA%97%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%97%E4%B8%89%E6%9D%A1%E8%A5%BF2%E4%B8%81%E7%9B%AE1-18" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.kani-honke.co.jp/post/%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6-%E6%9C%AD%E5%B9%8C%E9%A7%85%E5%89%8D%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/kani.png" width="176" height="176" alt="Google Maps QR: 札幌 かに本家 札幌駅前本店" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="wakichi">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>鮨菜 和喜智</h3>
+              <span class="pill booked">Booked / confirmed</span>
+            </div>
+            
+            <p class="point">Confirmed omakase dinner, Wed 10 Feb 20:30. Official ¥36,000 per person incl. tax and service, about 2 hours. Moved from Thu 11 Feb 18:00</p>
+            <div class="code-row"><span class="mapcode" data-code="9 488 232*54">9 488 232*54</span><button type="button" class="copy-btn" data-copy="9 488 232*54">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 488 232 only.</p>
+            <p class="addr">北海道札幌市中央区南二条西25-1-22</p>
+            <p class="note">The official page does not publish a MAP CODE. The code is from Mapion, and the address matches the official one. In Maruyama, near 宮川.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AE%A8%E8%8F%9C%20%E5%92%8C%E5%96%9C%E6%99%BA%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%97%E4%BA%8C%E6%9D%A1%E8%A5%BF25-1-22" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://sushisai-wakichi.com/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/wakichi.png" width="176" height="176" alt="Google Maps QR: 鮨菜 和喜智" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="beer-museum">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Sapporo Beer Museum</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">サッポロビール博物館</p>
+            <p class="point">From 11:00 on 11 Feb; walk the grounds (the plan is to leave the car at the hotel that day)</p>
+            <div class="code-row"><span class="mapcode" data-code="9 554 261*02">9 554 261*02</span><button type="button" class="copy-btn" data-copy="9 554 261*02">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 554 261 only.</p>
+            <p class="addr">〒065-8633 北海道札幌市東区北7条東9丁目1-1</p>
+            <p class="note">The official museum address is 北7条東9丁目1-1. Mapion’s entry for the museum lists 北７条東９丁目２ (the garden / beer-hall side, closer to Garden Grill’s official 2-10). The two buildings are next to each other. Google Maps uses the official 1-1 search; the navi code may sit toward the south of the grounds.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%83%E3%83%9D%E3%83%AD%E3%83%93%E3%83%BC%E3%83%AB%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%9D%B1%E5%8C%BA%E5%8C%977%E6%9D%A1%E6%9D%B19%E4%B8%81%E7%9B%AE1-1" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.sapporobeer.jp/brewery/s_museum/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/beer-museum.png" width="176" height="176" alt="Google Maps QR: Sapporo Beer Museum" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="garden-grill">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>サッポロビール園 ガーデングリル</h3>
+              <span class="pill rec">Optional, not booked</span>
+            </div>
+            
+            <p class="point">Optional lunch on 11 Feb, not booked</p>
+            <div class="code-row"><span class="mapcode none">No verified MAP CODE</span></div>
+            <p class="source">No verified MAP CODE — use the address and the Google Maps QR</p>
+            
+            <p class="addr">〒065-0007 札幌市東区北7条東9丁目2-10</p>
+            <p class="note">In the same grounds as the museum, but a different official plot (2-10 here). Do not treat the museum MAP CODE as unique to this restaurant. Guest parking can be validated for 5 hours (150 spaces); the day’s plan is to leave the car at the hotel.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%83%E3%83%9D%E3%83%AD%E3%83%93%E3%83%BC%E3%83%AB%E5%9C%92%20%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%AB%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%9D%B1%E5%8C%BA%E5%8C%977%E6%9D%A1%E6%9D%B19%E4%B8%81%E7%9B%AE2-10" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://sapporobiergarten-gardengrill.com/access_page" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/garden-grill.png" width="176" height="176" alt="Google Maps QR: サッポロビール園 ガーデングリル" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="hinauta">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>麺のひな詩</h3>
+              <span class="pill rec">Optional, not booked</span>
+            </div>
+            
+            <p class="point">Optional lunch alternative on 11 Feb, not booked</p>
+            <div class="code-row"><span class="mapcode" data-code="9 523 587*36">9 523 587*36</span><button type="button" class="copy-btn" data-copy="9 523 587*36">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 523 587 only.</p>
+            <p class="addr">〒060-0033 北海道札幌市中央区北3条東3丁目1-29 酒井ビル1F</p>
+            <p class="note">The official page does not publish a MAP CODE. The shop is on the east side of Sapporo Station.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%BA%BA%E3%81%AE%E3%81%B2%E3%81%AA%E8%A9%A9%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%973%E6%9D%A1%E6%9D%B13%E4%B8%81%E7%9B%AE1-29" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://mennohinauta-sapporo.com/shopinfo/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/hinauta.png" width="176" height="176" alt="Google Maps QR: 麺のひな詩" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="shiroi">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Shiroi Koibito Park</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">白い恋人パーク</p>
+            <p class="point">Planned for the afternoon of 11 Feb, not booked</p>
+            <div class="code-row"><span class="mapcode none">No verified MAP CODE</span></div>
+            <p class="source">No verified MAP CODE — use the address and the Google Maps QR</p>
+            
+            <p class="addr">〒063-0052 北海道札幌市西区宮の沢2-2-11-36</p>
+            <p class="note">Official address, official parking (Times surface / underground / no. 2 / no. 3) and a Google Maps QR are provided, but there is no verified MAP CODE. Set the official address in the navi.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%AE%AE%E3%81%AE%E6%B2%A22-2-11-36" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.shiroikoibitopark.jp/park-guide/access.html" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/shiroi.png" width="176" height="176" alt="Google Maps QR: Shiroi Koibito Park" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="ichiryuan">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>ラーメン札幌一粒庵</h3>
+              <span class="pill rec">Optional, not booked</span>
+            </div>
+            
+            <p class="point">Optional around checkout on 12 Feb, not booked. Do not assume it is open on 11 Feb</p>
+            <div class="code-row"><span class="mapcode" data-code="9 522 688*15">9 522 688*15</span><button type="button" class="copy-btn" data-copy="9 522 688*15">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 522 688 only.</p>
+            <p class="addr">〒060-0004 北海道札幌市中央区北四条西一丁目１番　ホクレンビル地下１階　パールタウン名店街</p>
+            <p class="note">Close to Hotel Nikko. The official partner car park is the adjacent JA parking, not the hotel’s East car park.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E6%9C%AD%E5%B9%8C%E4%B8%80%E7%B2%92%E5%BA%B5%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%97%E5%9B%9B%E6%9D%A1%E8%A5%BF%E4%B8%80%E4%B8%81%E7%9B%AE1%E7%95%AA%20%E3%83%9B%E3%82%AF%E3%83%AC%E3%83%B3%E3%83%93%E3%83%AB" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://ichiryuan.com/access/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/ichiryuan.png" width="176" height="176" alt="Google Maps QR: ラーメン札幌一粒庵" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="kitahiroshima">
+      <h2>Kitahiroshima and backups (12 Feb; backup restaurants are marked)</h2>
+
+      <article class="card" id="mop">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Mitsui Outlet Park Sapporo Kitahiroshima</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">三井アウトレットパーク 札幌北広島</p>
+            <p class="point">12 Feb; officially about 300 m from Kitahiroshima IC, free parking. Use the Clover building for the car navi</p>
+            <div class="code-row"><span class="mapcode" data-code="9 206 209*13">9 206 209*13</span><button type="button" class="copy-btn" data-copy="9 206 209*13">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 206 209 only.</p>
+            <p class="addr">〒061-1278 北海道北広島市大曲幸町3-7-6</p>
+            <p class="note">The official access page does not publish a MAP CODE. The Mapion code for the Maple building in the same park is 9 206 355*67. Use the Clover building code (the planned curry lunch is on 1F). In winter leave around 17:30 for the New Chitose car return.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E4%BA%95%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%20%E6%9C%AD%E5%B9%8C%E5%8C%97%E5%BA%83%E5%B3%B6%20%E5%8C%97%E6%B5%B7%E9%81%93%E5%8C%97%E5%BA%83%E5%B3%B6%E5%B8%82%E5%A4%A7%E6%9B%B2%E5%B9%B8%E7%94%BA3-7-6" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://mitsui-shopping-park.com/mop/sapporo/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/mop.png" width="176" height="176" alt="Google Maps QR: Mitsui Outlet Park Sapporo Kitahiroshima" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="samurai">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>Rojiura Curry SAMURAI. 北広島店</h3>
+              <span class="pill planned">Planned</span>
+            </div>
+            <p class="also">路地裏カリィ 侍 北広島店</p>
+            <p class="point">Planned lunch on 12 Feb (not booked), on the 1st floor of the outlet</p>
+            <div class="code-row"><span class="mapcode" data-code="9 206 209*13">9 206 209*13</span><button type="button" class="copy-btn" data-copy="9 206 209*13">Copy</button></div>
+            <p class="source">Source: Mapion</p>
+            <p class="star-note">If the navi does not accept the star, enter 9 206 209 only.</p>
+            <p class="addr">〒061-1278 北海道北広島市大曲幸町3丁目-7-6　三井アウトレットパーク1F</p>
+            <p class="note">The MAP CODE is the same as the outlet’s Clover building; find the shop on the 1st floor after you arrive.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B7%AF%E5%9C%B0%E8%A3%8F%E3%82%AB%E3%83%AA%E3%82%A3%20%E4%BE%8D%20%E5%8C%97%E5%BA%83%E5%B3%B6%E5%BA%97%20%E4%B8%89%E4%BA%95%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%E6%9C%AD%E5%B9%8C%E5%8C%97%E5%BA%83%E5%B3%B6" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://samurai-curry.com/shop_kitahiroshima/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/samurai.png" width="176" height="176" alt="Google Maps QR: Rojiura Curry SAMURAI. 北広島店" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="hyosetsu">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>氷雪の門</h3>
+              <span class="pill rec">Backup, not booked</span>
+            </div>
+            
+            <p class="point">Backup only; not part of the current meal plan and not booked</p>
+            <div class="code-row"><span class="mapcode none">No verified MAP CODE</span></div>
+            <p class="source">No verified MAP CODE — use the address and the Google Maps QR</p>
+            
+            <p class="addr">札幌市中央区南5条西2丁目</p>
+            <p class="note">A crab-restaurant backup only, not in the current plan, and not booked. Official address and a Google Maps QR are provided, but there is no verified MAP CODE.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B0%B7%E9%9B%AA%E3%81%AE%E9%96%80%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%975%E6%9D%A1%E8%A5%BF2%E4%B8%81%E7%9B%AE" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://www.hyousetsu.co.jp/sp/" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/hyosetsu.png" width="176" height="176" alt="Google Maps QR: 氷雪の門" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card" id="daikokuya">
+        <div class="place">
+          <div>
+            <div class="day-head">
+              <h3>旭川成吉思汗 大黒屋 察幌壱號廛 (Sapporo 1-go)</h3>
+              <span class="pill rec">Backup, not booked</span>
+            </div>
+            <p class="also">旭川成吉思汗 大黒屋 察幌壱號廛</p>
+            <p class="point">Backup only if you later want jingisukan instead of a formal crab dinner. Not booked</p>
+            <div class="code-row"><span class="mapcode none">No verified MAP CODE</span></div>
+            <p class="source">No verified MAP CODE — use the address and the Google Maps QR</p>
+            
+            <p class="addr">北海道札幌市中央区南4条西2丁目10番地6　南4西2ビル2階</p>
+            <p class="note">Use the 1-go shop address only (南4条西2丁目10-6, 2F). The 3-go shop is a different place; its code and address do not apply.</p>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E5%90%89%E6%80%9D%E6%B1%97%20%E5%A4%A7%E9%BB%92%E5%B1%8B%20%E6%9C%AD%E5%B9%8C1%E5%8F%B7%E5%BA%97%20%E5%8D%974%E6%9D%A1%E8%A5%BF2%E4%B8%81%E7%9B%AE10%E7%95%AA%E5%9C%B06" rel="noopener" target="_blank">Open in Google Maps</a> · <a href="https://daikoku-jgs.com/free/sapporo-1go" rel="noopener" target="_blank">Official site</a>
+          </div>
+          <div class="place-qr">
+            <img src="qr/daikokuya.png" width="176" height="176" alt="Google Maps QR: 旭川成吉思汗 大黒屋 察幌壱號廛 (Sapporo 1-go)" />
+            <p class="qr-cap">Google Maps QR</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Hokkaido trip · Feb 2027 · MAP CODEs as of 2 Dec 2026, Hong Kong time
+    </footer>
+  </div>
+  
+<script>
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy") || "";
+      var done = function () {
+        var original = btn.textContent;
+        btn.textContent = btn.lang === "zh" ? "已複製" : "Copied";
+        setTimeout(function () { btn.textContent = original; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          window.prompt("MAP CODE", text);
+        });
+      } else {
+        window.prompt("MAP CODE", text);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
