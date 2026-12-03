@@ -72,6 +72,25 @@
       margin-bottom: 0.85rem;
     }
     .hero-top .eyebrow { margin-bottom: 0; }
+
+    a.back-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a.back-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+      text-decoration: none;
+    }
+    .footer-nav { margin: 0 0 0.75rem; }
+
     .lang-switch {
       display: flex;
       flex-wrap: wrap;
@@ -239,8 +258,8 @@
       <div class="hero-top">
         <div class="eyebrow">Hokkaido · Winter 2027</div>
         <nav class="lang-switch" aria-label="Language">
-          <a href="index.html" aria-current="page">EN</a>
-          <a href="zh.html" lang="zh-HK">中文</a>
+          <a href="/hokkaido-feb-2027/" aria-current="page">EN</a>
+          <a href="/hokkaido-feb-2027/zh.html" lang="zh-HK">中文</a>
         </nav>
       </div>
       <h1>Hokkaido trip</h1>
@@ -256,7 +275,7 @@
         <a href="#booked">Flights, stays &amp; cars</a>
         <a href="#open">Still open</a>
         <a href="#events">Events &amp; links</a>
-        <a href="map.html">MAP CODEs &amp; QR</a>
+        <a href="/hokkaido-feb-2027/map.html">MAP CODEs &amp; QR</a>
       </nav>
     </header>
 
@@ -281,7 +300,7 @@
         </div>
       </div>
       <p class="note" style="margin-top:1rem">Shareable itinerary — booking codes, manage links, and phone numbers are omitted. Times are Japan time (JST, GMT+9) unless a flight names Hong Kong time (HKT, GMT+8).</p>
-      <p class="note">Driving <a href="map.html">MAP CODEs and Google Maps QR codes</a> for each stop are on a dedicated page, made for use on a phone in the car.</p>
+      <p class="note">Driving <a href="/hokkaido-feb-2027/map.html">MAP CODEs and Google Maps QR codes</a> for each stop are on a dedicated page, made for use on a phone in the car.</p>
     </section>
 
     <section id="restaurants">
@@ -660,12 +679,13 @@
           <li><a href="https://www.sapporobeer.jp/brewery/s_museum/kengaku/" rel="noopener" target="_blank">Sapporo Beer Museum</a></li>
           <li><a href="https://mitsui-shopping-park.com/mop/sapporo/" rel="noopener" target="_blank">Mitsui Outlet Park Sapporo Kitahiroshima</a></li>
           <li><a href="https://www.granbellhotel.jp/otaru/bar/" rel="noopener" target="_blank">Granbell Otaru rooftop bar</a></li>
-          <li><a href="map.html">MAP CODEs and Google Maps QR codes</a></li>
+          <li><a href="/hokkaido-feb-2027/map.html">MAP CODEs and Google Maps QR codes</a></li>
         </ul>
       </div>
     </section>
 
     <footer>
+      <p class="footer-nav"><a class="back-link" href="/hokkaido-feb-2027/map.html">MAP CODEs &amp; QR</a></p>
       Hokkaido trip · Feb 2027 · as of 3 Dec 2026, Hong Kong time · booking codes omitted
     </footer>
   </div>

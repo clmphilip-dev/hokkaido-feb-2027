@@ -72,6 +72,39 @@
       margin-bottom: 0.85rem;
     }
     .hero-top .eyebrow { margin-bottom: 0; }
+
+    .page-nav {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: -1.75rem -1.1rem 0.85rem;
+      padding: 0.7rem 1.1rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    a.back-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a.back-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+      text-decoration: none;
+    }
+    .footer-nav { margin: 0 0 0.75rem; }
+
     .lang-switch {
       display: flex;
       flex-wrap: wrap;
@@ -243,7 +276,7 @@
     .howto strong { color: var(--text); }
     nav.groups {
       position: sticky;
-      top: 0;
+      top: 3.6rem;
       z-index: 5;
       display: flex;
       flex-wrap: wrap;
@@ -328,17 +361,18 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="hero-top">
-        <div class="eyebrow">Hokkaido · Winter 2027</div>
+      <div class="page-nav">
+        <a class="back-link" href="/hokkaido-feb-2027/">Back to itinerary</a>
         <nav class="lang-switch" aria-label="Language">
-          <a href="map.html" aria-current="page" lang="en">EN</a>
-          <a href="map-zh.html" lang="zh-HK">中文</a>
+          <a href="/hokkaido-feb-2027/map.html" aria-current="page" lang="en">EN</a>
+          <a href="/hokkaido-feb-2027/map-zh.html" lang="zh-HK">中文</a>
         </nav>
       </div>
+      <div class="eyebrow">Hokkaido · Winter 2027</div>
       <h1>MAP CODEs and QR codes</h1>
       <p class="subtitle">For the car navi and your phone · 6–13 February 2027</p>
       <div class="meta">
-        <span><a href="index.html">Itinerary</a></span>
+        <span><a href="/hokkaido-feb-2027/">Itinerary</a></span>
         <span>MAP CODEs as of 2 Dec 2026, Hong Kong time. Dates follow the 3 Dec 2026 itinerary.</span>
       </div>
       <div class="howto"><strong>How to use</strong> — Enter the MAP CODE in the Japanese car navi. If the code has a *, enter the star and the numbers after it too. If the navi does not accept the star, enter the left-hand numbers only. Scan the QR code with your phone to open Google Maps for that place. Official venue codes are labelled as official; other codes are from Mapion or MapFan. Where there is no verified MAP CODE, use the address and the QR only.</div>
@@ -1257,6 +1291,7 @@
     </section>
 
     <footer>
+      <p class="footer-nav"><a class="back-link" href="/hokkaido-feb-2027/">Back to itinerary</a></p>
       Hokkaido trip · Feb 2027 · MAP CODEs as of 2 Dec 2026, Hong Kong time
     </footer>
   </div>
