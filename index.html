@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hokkaido · 6–13 Feb 2027</title>
-  <meta name="description" content="Philip Cheung & Chan Hiu Kwan — Hokkaido itinerary, February 2027" />
+  <meta name="description" content="Philip Cheung &amp; Chan Hiu Kwan — Hokkaido itinerary, February 2027" />
   <style>
     :root {
       --bg: #0b1220;
@@ -17,6 +17,7 @@
       --accent-soft: rgba(110, 198, 255, 0.12);
       --warn: #ffc857;
       --ok: #7ddea0;
+      --info: #6ec6ff;
       --radius: 14px;
       --max: 820px;
     }
@@ -86,9 +87,7 @@
       text-decoration: none;
     }
     nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
-    section {
-      margin: 2rem 0;
-    }
+    section { margin: 2rem 0; }
     h2 {
       font-size: 1.2rem;
       margin: 0 0 0.9rem;
@@ -132,16 +131,15 @@
     }
     .pill.open { background: rgba(255, 200, 87, 0.15); color: var(--warn); }
     .pill.booked { background: rgba(125, 222, 160, 0.15); color: var(--ok); }
+    .pill.planned { background: rgba(110, 198, 255, 0.15); color: var(--info); }
+    .pill.rec { background: rgba(154, 171, 191, 0.15); color: var(--muted); }
     ul.tight {
       margin: 0.35rem 0 0;
       padding-left: 1.15rem;
     }
     ul.tight li { margin: 0.25rem 0; }
     ul.tight li::marker { color: var(--accent); }
-    .grid {
-      display: grid;
-      gap: 0.75rem;
-    }
+    .grid { display: grid; gap: 0.75rem; }
     @media (min-width: 640px) {
       .grid.two { grid-template-columns: 1fr 1fr; }
     }
@@ -174,6 +172,34 @@
     }
     .stat .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .stat .value { font-size: 1rem; font-weight: 600; margin-top: 0.15rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.restos, table.flights {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.restos th, table.restos td,
+    table.flights th, table.flights td {
+      text-align: left;
+      padding: 0.55rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.restos th, table.flights th {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    table.restos td.score, table.flights td.time { white-space: nowrap; }
+    caption.table-note {
+      caption-side: bottom;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 0.65rem;
+    }
   </style>
 </head>
 <body>
@@ -184,12 +210,13 @@
       <p class="subtitle">Philip Cheung &amp; Chan Hiu Kwan · 6–13 February 2027</p>
       <div class="meta">
         <span><strong>Route</strong> HKG → Tokyo → Chitose → Abashiri → Otaru → Toya → Shikotsu → Sapporo → HKG</span>
-        <span><strong>As of</strong> 9 Nov 2026 (Asia/Hong_Kong)</span>
+        <span><strong>As of</strong> 3 Dec 2026, Hong Kong time</span>
       </div>
       <nav class="toc" aria-label="Sections">
         <a href="#overview">Overview</a>
+        <a href="#restaurants">Restaurants</a>
         <a href="#days">Day by day</a>
-        <a href="#booked">Stays &amp; cars</a>
+        <a href="#booked">Flights, stays &amp; cars</a>
         <a href="#open">Still open</a>
         <a href="#events">Events &amp; links</a>
       </nav>
@@ -199,23 +226,142 @@
       <h2>Overview</h2>
       <div class="overview-stats">
         <div class="stat">
-          <div class="label">Nights</div>
-          <div class="value">7 nights</div>
+          <div class="label">Travelers</div>
+          <div class="value">2 adults</div>
         </div>
         <div class="stat">
-          <div class="label">Base cities</div>
+          <div class="label">Window</div>
+          <div class="value">6–12 Feb, land HKG 13 Feb</div>
+        </div>
+        <div class="stat">
+          <div class="label">Route</div>
           <div class="value">Abashiri → Otaru → Toya → Shikotsu → Sapporo</div>
         </div>
         <div class="stat">
-          <div class="label">Flights</div>
-          <div class="value">ANA + JAL domestic</div>
-        </div>
-        <div class="stat">
-          <div class="label">Cars</div>
-          <div class="value">Nippon ×2 segments</div>
+          <div class="label">Confirmed meals</div>
+          <div class="value">喜八 · 政寿司 · 和喜智 · 青翠</div>
         </div>
       </div>
-      <p class="note" style="margin-top:1rem">Public itinerary view — booking confirmation codes and payment details are omitted.</p>
+      <p class="note" style="margin-top:1rem">Shareable itinerary — booking codes, manage links, and phone numbers are omitted. Times are Japan time (JST, GMT+9) unless a flight names Hong Kong time (HKT, GMT+8).</p>
+    </section>
+
+    <section id="restaurants">
+      <h2>Restaurants</h2>
+      <p class="note" style="margin:0 0 0.75rem">Tabelog scores as of 3 Dec 2026, Hong Kong time. Sunday 7 Feb has no restaurant booking, only the Granbell rooftop bar that evening.</p>
+      <div class="card table-wrap">
+        <table class="restos">
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Restaurant</th>
+              <th>Status</th>
+              <th>Tabelog</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sat 6 Feb morning</td>
+              <td><a href="https://tabelog.com/hokkaido/A0107/A010701/1034338/" rel="noopener" target="_blank">えびそば一幻 新千歲空港店</a></td>
+              <td><span class="pill planned">Planned walk-in</span></td>
+              <td class="score">3.59</td>
+              <td>Reservations not accepted</td>
+            </tr>
+            <tr>
+              <td>Sat 6 Feb 19:00</td>
+              <td><a href="https://tabelog.com/hokkaido/A0110/A011001/1006311/" rel="noopener" target="_blank">酒菜亭 喜八</a></td>
+              <td><span class="pill booked">Confirmed</span></td>
+              <td class="score">3.56</td>
+              <td>Dinner</td>
+            </tr>
+            <tr>
+              <td>Sun 7 Feb 21:00</td>
+              <td>Granbell rooftop bar</td>
+              <td><span class="pill booked">Confirmed</span></td>
+              <td class="score">—</td>
+              <td>Seat only, indoor. Not a restaurant; no Tabelog score</td>
+            </tr>
+            <tr>
+              <td>Mon 8 Feb 11:30</td>
+              <td><a href="https://tabelog.com/hokkaido/A0106/A010601/1000209/" rel="noopener" target="_blank">おたる政寿司 本店</a></td>
+              <td><span class="pill booked">Confirmed</span></td>
+              <td class="score">3.59</td>
+              <td>Counter lunch. Official course 『三代目プレミアムコース』 ¥19,800 incl. tax per person (¥39,600 for two), typically paid at the shop. Address: 北海道小樽市花園1-1-1. Official site: <a href="https://masazushi.co.jp/shop-honten/" rel="noopener" target="_blank">masazushi.co.jp</a></td>
+            </tr>
+            <tr>
+              <td>Mon 8 Feb 19:00</td>
+              <td>乃の風茶寮</td>
+              <td><span class="pill booked">Confirmed</span></td>
+              <td class="score">—</td>
+              <td>Included hotel 和食会席; no separate Tabelog restaurant score</td>
+            </tr>
+            <tr>
+              <td>Tue 9 Feb 19:30</td>
+              <td>鐵板燒「青翠」 at Ao no Za</td>
+              <td><span class="pill booked">Confirmed</span></td>
+              <td class="score">—</td>
+              <td>Hotel-confirmed (changed from kaiseki on 3 Dec 2026). No food allergies noted. Hotel will try window seats but cannot guarantee them. No separate Tabelog restaurant score</td>
+            </tr>
+            <tr>
+              <td>Wed 10 Feb lunch</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010102/1000316/" rel="noopener" target="_blank">味の三平</a></td>
+              <td><span class="pill planned">Planned walk-in</span></td>
+              <td class="score">3.63</td>
+              <td>Reservations not accepted. After bag drop; arrive before 15:00</td>
+            </tr>
+            <tr>
+              <td>Wed 10 Feb 20:30</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010105/1000645/" rel="noopener" target="_blank">鮨菜 和喜智</a></td>
+              <td><span class="pill booked">Confirmed</span></td>
+              <td class="score">4.21</td>
+              <td>Omakase dinner, official ¥36,000 per person incl. tax and service, about 2 hours. Moved from Thu 11 Feb 18:00. Address: 北海道札幌市中央区南二条西25-1-22. Official site: <a href="https://sushisai-wakichi.com/" rel="noopener" target="_blank">sushisai-wakichi.com</a></td>
+            </tr>
+            <tr>
+              <td>Pending alternative</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010105/1073214/" rel="noopener" target="_blank">すし 宮川</a></td>
+              <td><span class="pill open">Pending, not booked</span></td>
+              <td class="score">4.49</td>
+              <td>TABLEALL agreed to change the requested date to 10 Feb 2027; this is not a confirmed booking. Official calendar marks 11 Feb and 12 Feb 2027 as temporary closures (臨時休業)</td>
+            </tr>
+            <tr>
+              <td>Thu 11 Feb lunch</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010202/1000158/" rel="noopener" target="_blank">サッポロビール園 ガーデングリル</a></td>
+              <td><span class="pill rec">Recommended, not booked</span></td>
+              <td class="score">3.49</td>
+              <td>Reservable 12:45 or 13:15</td>
+            </tr>
+            <tr>
+              <td>Thu 11 Feb lunch alt.</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010102/1024196/" rel="noopener" target="_blank">麺のひな詩</a></td>
+              <td><span class="pill rec">Recommended, not booked</span></td>
+              <td class="score">3.44</td>
+              <td>Walk-in</td>
+            </tr>
+            <tr>
+              <td>Thu 11 Feb 19:30</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010101/1000299/" rel="noopener" target="_blank">札幌 かに本家 札幌駅前本店</a></td>
+              <td><span class="pill open">Intended, not requested</span></td>
+              <td class="score">3.50</td>
+              <td>Not yet requested and not confirmed</td>
+            </tr>
+            <tr>
+              <td>Fri 12 Feb lunch</td>
+              <td><a href="https://tabelog.com/hokkaido/A0107/A010703/1052416/" rel="noopener" target="_blank">Rojiura Curry SAMURAI. 北広島店</a></td>
+              <td><span class="pill rec">Recommended, not booked</span></td>
+              <td class="score">3.15</td>
+              <td>Walk-in at Mitsui Outlet Park; not booked</td>
+            </tr>
+            <tr>
+              <td>Fri 12 Feb lunch alt.</td>
+              <td><a href="https://tabelog.com/hokkaido/A0101/A010101/1001190/" rel="noopener" target="_blank">ラーメン札幌一粒庵</a></td>
+              <td><span class="pill rec">Recommended, not booked</span></td>
+              <td class="score">3.60</td>
+              <td>Near the hotel. Do not assume it is open on Thu 11 Feb (Tabelog lists 火・祝日 as holidays)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">伊勢鮨 and 宝すし are not part of the current plan.</p>
+      </div>
     </section>
 
     <section id="days">
@@ -223,123 +369,204 @@
 
       <article class="card day">
         <div class="day-head">
-          <span class="date">Sat 6 Feb</span>
+          <span class="date">Sat 6 Feb · Hong Kong to Abashiri</span>
           <span class="pill booked">Flights booked</span>
-          <span class="pill open">Dinner open</span>
+          <span class="pill booked">喜八 confirmed</span>
         </div>
         <ul class="tight">
-          <li><strong>ANA NH814</strong> HKG → HND, then <strong>NH987</strong> HND → CTS</li>
-          <li><strong>JAL 2715</strong> CTS → Memanbetsu 12:45–13:30</li>
-          <li><strong>Nippon Rent-A-Car</strong> Memanbetsu — overnight (return next day)</li>
-          <li>Okhotsk Drift Ice Museum</li>
-          <li>Abashiri Prison Museum</li>
-          <li>Dinner <strong>喜八 (Kihachi)</strong> ~18:00 — <em>not booked yet</em></li>
-          <li>Stay: <strong>Dormy Inn Abashiri</strong></li>
+          <li><strong>NH814</strong> HKG → HND Business, 00:15 HKT – 05:00 JST</li>
+          <li><strong>NH987</strong> HND → CTS Economy (ANA Wings), 06:30–08:00 JST. ANA → JAL is not through-check</li>
+          <li>Planned walk-in lunch: <strong>えびそば一幻 新千歲空港店</strong> (Tabelog 3.59; reservations not accepted)</li>
+          <li><strong>JAL2715</strong> CTS → MMB, 12:45–13:30 JST</li>
+          <li><strong>Nippon Rent-A-Car</strong> Memanbetsu pickup 14:00, return Sun 16:00</li>
+          <li>Abashiri Prison Museum in the afternoon, then check in at <strong>Dormy Inn Abashiri</strong></li>
+          <li>Dinner <strong>酒菜亭 喜八</strong> 19:00 — confirmed (Tabelog 3.56)</li>
         </ul>
       </article>
 
       <article class="card day">
         <div class="day-head">
-          <span class="date">Sun 7 Feb</span>
-          <span class="pill open">Aurora open</span>
-          <span class="pill booked">Flight &amp; car</span>
+          <span class="date">Sun 7 Feb · Aurora to Otaru</span>
+          <span class="pill booked">Aurora 12:30 confirmed</span>
+          <span class="pill open">09:30 waitlist</span>
         </div>
         <ul class="tight">
-          <li><strong>Aurora</strong> icebreaker — prefer <strong>09:30</strong> (backup 11:00) — <em>not booked yet</em></li>
-          <li><strong>JAL 2718</strong> Memanbetsu → CTS 18:05–18:55</li>
-          <li><strong>Nippon Intermediate</strong> pickup New Chitose ~19:00 → return Fri 12 Feb 12:00 (booked with full cover)</li>
-          <li>Stay: <strong>Granbell Hotel Otaru</strong></li>
+          <li><strong>Aurora</strong> 12:30 沖合航路 is confirmed (2 passengers). Check-in 30 minutes before; finish around 13:30</li>
+          <li>The 09:30 earlier sailing is still only a waitlist, pending official reply — not confirmed</li>
+          <li>If 12:30 holds: Memanbetsu car return 16:00, <strong>JAL2718</strong> MMB → CTS 18:05–18:55 JST, New Chitose car pickup 19:30</li>
+          <li>Official Nippon CTS shuttle after counter check-in is 10–15 minutes. Official CTS → Otaru is about 75 minutes / 88 km in normal conditions; in winter plan 1.5–2 hours after leaving the airport</li>
+          <li>Arrive <strong>Granbell Hotel Otaru</strong> around 21:00–21:45 JST, later if snowy. Checkout 11:00 Mon</li>
+          <li>Granbell rooftop bar 21:00 — confirmed seat only, indoor. No restaurant booking this day</li>
         </ul>
       </article>
 
       <article class="card day">
         <div class="day-head">
-          <span class="date">Mon 8 Feb</span>
-          <span class="pill booked">Hotel booked</span>
+          <span class="date">Mon 8 Feb · Otaru to Toya</span>
+          <span class="pill booked">政寿司 confirmed</span>
         </div>
         <ul class="tight">
-          <li>Drive toward Lake Toya</li>
-          <li>Stay: <strong>Lake View Toya Nonokaze Resort</strong> — Club Premium Spa Suite</li>
-          <li>Dinner at resort <strong>19:00</strong></li>
+          <li>Canal and Sakaimachi photos 09:00–11:00; Granbell checkout 11:00</li>
+          <li>Lunch <strong>おたる政寿司 本店</strong> 11:30 — confirmed counter, 『三代目プレミアムコース』 (Tabelog 3.59)</li>
+          <li>Leave Otaru around 13:00–13:30; arrive Lake Toya around 16:00–17:00</li>
+          <li>Stay: <strong>Lake View Toya Nonokaze</strong> — Club Premium Spa Suite</li>
+          <li>Included dinner at <strong>乃の風茶寮</strong> 19:00</li>
         </ul>
       </article>
 
       <article class="card day">
         <div class="day-head">
-          <span class="date">Tue 9 Feb</span>
-          <span class="pill booked">Hotel booked</span>
+          <span class="date">Tue 9 Feb · Lake Shikotsu</span>
+          <span class="pill booked">青翠 confirmed</span>
         </div>
         <ul class="tight">
-          <li>Drive to Lake Shikotsu</li>
-          <li>Stay: <strong>Tsuruga Bessou Ao no Za</strong> — Suite Sky Resort</li>
+          <li>Drive to Lake Shikotsu; stay: <strong>しこつ湖 鶴雅別荘 碧の座</strong> — Suite Sky Resort, checkout 11:00 Wed</li>
+          <li>Chitose–Lake Shikotsu Ice Festival after 14:00 check-in; lights 16:30–20:00</li>
+          <li>Dinner <strong>鐵板燒「青翠」</strong> 19:30 — hotel-confirmed (changed from kaiseki on 3 Dec 2026). Window seats will be tried but cannot be guaranteed</li>
         </ul>
       </article>
 
       <article class="card day">
         <div class="day-head">
-          <span class="date">Wed–Thu 10–11 Feb</span>
-          <span class="pill booked">Hotel booked</span>
-          <span class="pill open">Dining open</span>
+          <span class="date">Wed 10 Feb · Sapporo</span>
+          <span class="pill booked">和喜智 confirmed</span>
         </div>
         <ul class="tight">
-          <li>Stay: <strong>JR Tower Hotel Nikko Sapporo</strong> (2 nights)</li>
-          <li><strong>Kani Honke</strong> (Station branch) — prefer <strong>10 Feb 19:00</strong> — watch</li>
-          <li><strong>Sushi Miyakawa</strong> via TABLEALL — prefer <strong>11 Feb</strong> — watch</li>
+          <li>Leave Ao no Za after 11:00 checkout and drive straight to Sapporo (not つどーむ)</li>
+          <li>Stay: <strong>JR Tower Hotel Nikko Sapporo</strong> (kept). Room check-in 15:00; bags at the driveway on arrival. Park at JR Tower East (¥1,650/night, noon to noon, first come first served)</li>
+          <li>Planned walk-in lunch: <strong>味の三平</strong> after bag drop, arrive before 15:00 (Tabelog 3.63; reservations not accepted)</li>
+          <li>Afternoon at the official Sapporo Snow Festival in Odori. Festival dates include 10–11 Feb; 10 Feb is at Odori, not つどーむ</li>
+          <li>Dinner <strong>鮨菜 和喜智</strong> 20:30 — confirmed omakase, official ¥36,000 per person (Tabelog 4.21). Moved from Thu 11 Feb 18:00</li>
+          <li><strong>すし 宮川</strong> remains a pending TABLEALL request for 10 Feb, not a confirmed booking (Tabelog 4.49)</li>
         </ul>
       </article>
 
       <article class="card day">
         <div class="day-head">
-          <span class="date">Fri 12 Feb</span>
+          <span class="date">Thu 11 Feb · Sapporo</span>
+          <span class="pill rec">Lunch recommended</span>
+          <span class="pill open">かに本家 not requested</span>
+        </div>
+        <ul class="tight">
+          <li>National Foundation Day, and the last day of the Snow Festival. Leave the car at Nikko</li>
+          <li>Sapporo Beer Museum from 11:00. Optional 11:30 Japanese guided tasting tour, about 55 minutes — not booked</li>
+          <li>Recommended lunch: <strong>サッポロビール園 ガーデングリル</strong> (reservable 12:45 or 13:15, Tabelog 3.49) or walk-in <strong>麺のひな詩</strong> (Tabelog 3.44) — neither booked</li>
+          <li>Afternoon planned: <strong>私の白い恋人お絵描きコース</strong> at Shiroi Koibito — not booked. February workshop tickets open 3 Jan 2027, 10:00 JST</li>
+          <li>Intended dinner: <strong>札幌 かに本家 札幌駅前本店</strong> 19:30 — not yet requested and not confirmed (Tabelog 3.50)</li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head">
+          <span class="date">Fri 12 Feb · Outlet and depart</span>
           <span class="pill booked">Car return &amp; flight</span>
         </div>
         <ul class="tight">
-          <li>Return Nippon car by <strong>12:00</strong></li>
-          <li><strong>ANA NH988</strong> CTS → HND 21:45–23:30</li>
+          <li>Executive checkout of Nikko by 12:00. Then <strong>Mitsui Outlet Park Sapporo Kitahiroshima</strong></li>
+          <li>Recommended lunch: <strong>Rojiura Curry SAMURAI. 北広島店</strong> inside the mall (Tabelog 3.15) or <strong>ラーメン札幌一粒庵</strong> near the hotel before leaving (Tabelog 3.60) — neither booked</li>
+          <li>Current official mall hours: shops 10:00–20:00, restaurants 11:00–21:00. February 2027 hours were not posted as of 2 Dec 2026. Leave around 17:30 in winter; do not stay until 20:00</li>
+          <li>Nippon car return 19:00. <strong>NH988</strong> CTS → HND Economy, 21:45–23:30 JST</li>
         </ul>
       </article>
 
       <article class="card day">
         <div class="day-head">
-          <span class="date">Sat 13 Feb</span>
-          <span class="pill booked">Homebound</span>
+          <span class="date">Sat 13 Feb · Homebound</span>
+          <span class="pill booked">Flight booked</span>
         </div>
         <ul class="tight">
-          <li><strong>ANA NH813</strong> HND → HKG 01:45–05:45</li>
+          <li><strong>NH813</strong> HND → HKG Business, 01:45 JST – 05:45 HKT</li>
         </ul>
       </article>
     </section>
 
     <section id="booked">
-      <h2>Booked stays &amp; cars</h2>
+      <h2>Flights, stays &amp; cars</h2>
+      <div class="card table-wrap">
+        <h3>Flights</h3>
+        <table class="flights">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Flight</th>
+              <th>Route</th>
+              <th>Local times</th>
+              <th>Cabin</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>6 Feb</td>
+              <td>NH814</td>
+              <td>HKG → HND</td>
+              <td class="time">00:15 HKT – 05:00 JST</td>
+              <td>Business</td>
+              <td><span class="pill booked">Booked</span></td>
+            </tr>
+            <tr>
+              <td>6 Feb</td>
+              <td>NH987</td>
+              <td>HND → CTS</td>
+              <td class="time">06:30–08:00 JST</td>
+              <td>Economy (ANA Wings)</td>
+              <td><span class="pill booked">Booked</span></td>
+            </tr>
+            <tr>
+              <td>6 Feb</td>
+              <td>JAL2715</td>
+              <td>CTS → MMB</td>
+              <td class="time">12:45–13:30 JST</td>
+              <td>—</td>
+              <td><span class="pill booked">Booked</span></td>
+            </tr>
+            <tr>
+              <td>7 Feb</td>
+              <td>JAL2718</td>
+              <td>MMB → CTS</td>
+              <td class="time">18:05–18:55 JST</td>
+              <td>—</td>
+              <td><span class="pill booked">Booked</span></td>
+            </tr>
+            <tr>
+              <td>12 Feb</td>
+              <td>NH988</td>
+              <td>CTS → HND</td>
+              <td class="time">21:45–23:30 JST</td>
+              <td>Economy</td>
+              <td><span class="pill booked">Booked</span></td>
+            </tr>
+            <tr>
+              <td>13 Feb</td>
+              <td>NH813</td>
+              <td>HND → HKG</td>
+              <td class="time">01:45 JST – 05:45 HKT</td>
+              <td>Business</td>
+              <td><span class="pill booked">Booked</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">HKT is GMT+8; JST is GMT+9. ANA → JAL is not through-check.</p>
+      </div>
       <div class="grid two">
         <div class="card">
           <h3>Hotels</h3>
           <ul class="tight">
             <li>6 Feb — Dormy Inn Abashiri</li>
-            <li>7 Feb — Granbell Hotel Otaru</li>
-            <li>8 Feb — Lake View Toya Nonokaze Resort (Club Premium Spa Suite)</li>
-            <li>9 Feb — Tsuruga Bessou Ao no Za (Suite Sky Resort)</li>
-            <li>10–11 Feb — JR Tower Hotel Nikko Sapporo</li>
+            <li>7 Feb — Granbell Hotel Otaru (checkout 11:00 Mon)</li>
+            <li>8 Feb — Lake View Toya Nonokaze (Club Premium Spa Suite; included dinner 19:00)</li>
+            <li>9 Feb — しこつ湖 鶴雅別荘 碧の座, Suite Sky Resort (checkout 11:00 Wed)</li>
+            <li>10–12 Feb — JR Tower Hotel Nikko Sapporo (kept). Room check-in 15:00; executive checkout by 12:00 Fri. Park at JR Tower East, ¥1,650/night, noon to noon, first come first served</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Cars</h3>
+          <h3>Cars — Nippon Rent-A-Car</h3>
           <ul class="tight">
-            <li>6–7 Feb — Nippon at Memanbetsu (overnight)</li>
-            <li>7 Feb ~19:00 → 12 Feb 12:00 — Nippon Intermediate, New Chitose pickup / return (full cover)</li>
+            <li>Sat 6 Feb 14:00 → Sun 7 Feb 16:00 — Memanbetsu pickup and return</li>
+            <li>Sun 7 Feb 19:30 → Fri 12 Feb 19:00 — New Chitose pickup and return, confirmed</li>
           </ul>
-          <p class="note">Toyota English New Chitose Poplar: <strong>7 Feb 2027 pickup now selectable</strong> (as of 9 Nov 2026 Asia/Hong_Kong). Winter hours 08:00–20:00. Compare vs Nippon Intermediate before switching — Toyota still not booked.</p>
+          <p class="note">Official CTS shuttle after counter check-in is 10–15 minutes. Official CTS → Otaru about 75 minutes / 88 km in normal conditions; in winter plan 1.5–2 hours after leaving the airport. Nippon stays the booked car; Toyota is not being booked, and Nippon is not being cancelled.</p>
         </div>
-      </div>
-      <div class="card">
-        <h3>Flights (summary)</h3>
-        <ul class="tight">
-          <li>6 Feb — ANA NH814 HKG→HND · NH987 HND→CTS · JAL 2715 CTS→MMB</li>
-          <li>7 Feb — JAL 2718 MMB→CTS</li>
-          <li>12 Feb — ANA NH988 CTS→HND</li>
-          <li>13 Feb — ANA NH813 HND→HKG</li>
-        </ul>
       </div>
     </section>
 
@@ -348,28 +575,24 @@
       <div class="card">
         <ul class="tight watch-list">
           <li>
-            <span class="pill open">Watch</span>
-            <strong> Aurora icebreaker</strong> — prefer 09:30 (backup 11:00) on 7 Feb ·
-            <a href="https://ms-aurora.com/abashiri/reserves/" rel="noopener" target="_blank">ms-aurora.com</a>
+            <span class="pill open">Waitlist</span>
+            <strong> Aurora 09:30</strong> on 7 Feb is still only a waitlist, pending official reply. The confirmed plan is the 12:30 sailing.
           </li>
           <li>
-            <span class="pill open">Watch</span>
-            <strong> 喜八 (Kihachi)</strong> dinner ~18:00 on 6 Feb (席のみ) ·
-            <a href="https://www.hotpepper.jp/strJ003433036/yoyaku/" rel="noopener" target="_blank">Hot Pepper</a>
-            · phone 0152-43-8108
+            <span class="pill open">Pending</span>
+            <strong> すし 宮川</strong> — TABLEALL agreed to change the requested date to 10 Feb 2027, but this is not a confirmed booking. Official calendar marks 11 Feb and 12 Feb 2027 as 臨時休業.
           </li>
           <li>
-            <span class="pill open">Watch</span>
-            <strong> Toyota English Poplar</strong> — <strong>7 Feb 2027 now selectable</strong> for comparison vs Nippon Intermediate (as of 9 Nov 2026; winter hours 08:00–20:00; still not booked) ·
-            <a href="https://rent.toyota.co.jp/eng/reservation/index01.aspx?eShop=002&amp;rShop=61201&amp;shopMode=0" rel="noopener" target="_blank">Toyota New Chitose Poplar (EN)</a>
+            <span class="pill open">Intended</span>
+            <strong> 札幌 かに本家 札幌駅前本店</strong> — intended dinner Thu 11 Feb 19:30; not yet requested and not confirmed.
           </li>
           <li>
-            <span class="pill open">Watch</span>
-            <strong> Kani Honke</strong> (Sapporo Station branch) — prefer 10 Feb 19:00
+            <span class="pill rec">Not booked</span>
+            <strong> 私の白い恋人お絵描きコース</strong> on 11 Feb. February workshop tickets open 3 Jan 2027, 10:00 JST.
           </li>
           <li>
-            <span class="pill open">Watch</span>
-            <strong> Sushi Miyakawa</strong> via TABLEALL — prefer 11 Feb
+            <span class="pill rec">Not booked</span>
+            <strong> Sapporo Beer Museum</strong> optional 11:30 Japanese guided tasting tour on 11 Feb, about 55 minutes. Self-guided entry from 11:00 needs no reservation.
           </li>
         </ul>
       </div>
@@ -381,23 +604,27 @@
         <h3>Winter festivals (overlap)</h3>
         <ul class="tight">
           <li>Abashiri Drift Ice Festival — 6–7 Feb</li>
-          <li>Otaru Snow Light Path — 6–13 Feb</li>
-          <li>Sapporo Snow Festival — 4–11 Feb</li>
-          <li>Shikotsu Ice Festival — 30 Jan – 23 Feb</li>
+          <li>Otaru Snow Light Path (雪あかりの路) — 6–13 Feb 2027; 2027 hours not yet posted</li>
+          <li>Sapporo Snow Festival — 4–11 Feb; 10 Feb is at Odori, not つどーむ; 11 Feb is National Foundation Day and the last festival day</li>
+          <li>Chitose–Lake Shikotsu Ice Festival (氷濤まつり) — 30 Jan – 23 Feb</li>
+          <li>Aurora icebreaker season — 20 Jan – 31 Mar</li>
         </ul>
       </div>
       <div class="card">
         <h3>Useful links</h3>
         <ul class="tight">
-          <li><a href="https://www.hotpepper.jp/strJ003433036/yoyaku/" rel="noopener" target="_blank">Hot Pepper — 喜八 booking</a></li>
-          <li><a href="https://ms-aurora.com/abashiri/reserves/" rel="noopener" target="_blank">Aurora Abashiri reservations</a></li>
-          <li><a href="https://rent.toyota.co.jp/eng/reservation/index01.aspx?eShop=002&amp;rShop=61201&amp;shopMode=0" rel="noopener" target="_blank">Toyota English · New Chitose Poplar (7 Feb selectable)</a></li>
+          <li><a href="https://masazushi.co.jp/shop-honten/" rel="noopener" target="_blank">おたる政寿司 本店</a></li>
+          <li><a href="https://sushisai-wakichi.com/" rel="noopener" target="_blank">鮨菜 和喜智</a></li>
+          <li><a href="https://www.snowfes.com/" rel="noopener" target="_blank">Sapporo Snow Festival</a></li>
+          <li><a href="https://www.sapporobeer.jp/brewery/s_museum/kengaku/" rel="noopener" target="_blank">Sapporo Beer Museum</a></li>
+          <li><a href="https://mitsui-shopping-park.com/mop/sapporo/" rel="noopener" target="_blank">Mitsui Outlet Park Sapporo Kitahiroshima</a></li>
+          <li><a href="https://www.granbellhotel.jp/otaru/bar/" rel="noopener" target="_blank">Granbell Otaru rooftop bar</a></li>
         </ul>
       </div>
     </section>
 
     <footer>
-      Hokkaido trip · Feb 2027 · updated 9 Nov 2026
+      Hokkaido trip · Feb 2027 · as of 3 Dec 2026, Hong Kong time · booking codes omitted
     </footer>
   </div>
 </body>
